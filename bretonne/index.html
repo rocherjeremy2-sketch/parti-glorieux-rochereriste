@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/fav/favicon-32.png" sizes="32x32" type="image/png">
 <title>Province Bretonne · Parti Glorieux Rocherériste</title>
 <meta name="description" content="Province Bretonne du Parti Glorieux Rocherériste : l&#x27;Organisation Territoriale de la Province, ses Terres et ses Citées.">
 <meta property="og:type" content="website">
@@ -19,9 +20,9 @@
 <meta name="twitter:title" content="Province Bretonne · Parti Glorieux Rocherériste">
 <meta name="twitter:description" content="Province Bretonne du Parti Glorieux Rocherériste : l&#x27;Organisation Territoriale de la Province, ses Terres et ses Citées.">
 <meta name="twitter:site" content="@PGR_France_">
-<link rel="icon" href="/img/logo.png" type="image/png">
-<link rel="apple-touch-icon" href="/img/logo.png">
 <meta name="theme-color" content="#000931">
+<link rel="icon" href="/img/fav/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/img/fav/apple-touch-icon.png">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["PoliticalParty", "Organization"], "@id": "https://parti-glorieux-rochereriste.fr/#parti", "name": "Parti Glorieux Rocherériste", "alternateName": "PGR", "url": "https://parti-glorieux-rochereriste.fr/", "logo": "https://parti-glorieux-rochereriste.fr/img/logo.png", "image": "https://parti-glorieux-rochereriste.fr/img/partage.jpg", "foundingDate": "2025-11-11", "founder": {"@type": "Person", "name": "Jérémy Estéban ROCHER"}, "address": {"@type": "PostalAddress", "streetAddress": "19 Route du Puy", "postalCode": "43320", "addressLocality": "Loudes", "addressRegion": "Haute-Loire", "addressCountry": "FR"}, "email": "contact@parti-glorieux-rochereriste.fr", "slogan": "Vive le Parti ! Vive l'Honneur ! Vive la France !", "sameAs": ["https://www.youtube.com/@PartiGlorieuxRocher%C3%A9riste", "https://x.com/PGR_France_", "https://www.linkedin.com/company/parti-glorieux-rochereriste/"]}, {"@type": "WebSite", "@id": "https://parti-glorieux-rochereriste.fr/#site", "url": "https://parti-glorieux-rochereriste.fr/", "name": "Parti Glorieux Rocherériste", "inLanguage": "fr-FR", "publisher": {"@id": "https://parti-glorieux-rochereriste.fr/#parti"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Parti Glorieux Rocherériste", "item": "https://parti-glorieux-rochereriste.fr/"}, {"@type": "ListItem", "position": 2, "name": "Organisation Territoriale", "item": "https://parti-glorieux-rochereriste.fr/territoire/"}, {"@type": "ListItem", "position": 3, "name": "Province Bretonne", "item": "https://parti-glorieux-rochereriste.fr/bretonne/"}]}</script>
@@ -1276,6 +1277,14 @@ ol.liste .on,ol.liste button:hover,ol.liste a:hover,ol.liste :focus-visible{bord
 <div id="toast" role="status" aria-live="polite"></div>
 
 <style>
+/* titre des espaces, une fois connecté : se replie au clic */
+.salles-t{margin:clamp(46px,6vw,84px) auto clamp(24px,3vw,38px)}
+.salles-t h2{font-size:clamp(30px,4vw,50px)}
+.salles-bt{display:inline-flex;align-items:center;gap:.4em;border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-shadow:inherit}
+.salles-ch{display:inline-block;width:.42em;height:.42em;border-right:3px solid var(--or);border-bottom:3px solid var(--or);transform:translateY(-.12em) rotate(45deg);transition:transform .35s var(--ease)}
+.salles-bt[aria-expanded="false"] .salles-ch{transform:translateY(.05em) rotate(-45deg)}
+.salles-bt:hover .salles-ch{border-color:var(--bord)}
+.salles.replie{display:none}
 .salles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);align-items:start;max-width:1260px}
 .salles .col{display:grid;gap:30px;justify-items:center}
 .salles .col.mil{padding-top:48px}
@@ -1459,12 +1468,13 @@ nav .btn .ini{display:inline-grid;place-items:center;width:27px;height:27px;bord
 <section class="page" id="p-membre">
   <div class="entete"><img loading="lazy" decoding="async" class="sceau" src="img/logo.png" alt=""><h1 class="grave">Espace membre</h1><div class="filet"><i></i></div><p class="salut">Chers Partisans,</p><p>En cette page, vous trouverez, les espaces dédiés à vos institutions.</p><p>Connectez-vous à votre Compte PGR pour accéder directement aux espaces des institutions au sein desquelles vous siégez.</p></div>
   <div class="band" style="padding-top:12px"><div class="compte cadre" id="co-entree"><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR</span><b class="compte-nom">Mon Espace</b><span class="compte-esp">Connectez-vous pour retrouver votre espace personnel, vos demandes et les espaces des institutions au sein desquelles vous siégez.</span></div><div class="compte-act"><button type="button" class="btn p" id="co-ouvrir">Se connecter</button></div></div><div class="compte cadre" id="co-etat" hidden><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR · Connecté</span><b class="compte-nom" id="co-nom"></b><span class="compte-mail" id="co-qui"></span><span class="compte-esp" id="co-nb"></span></div><div class="compte-act"><button type="button" class="btn p" id="co-sceau" hidden>Entrer mon code</button><a class="btn p" href="#gestion" id="co-gestion" hidden>Gestion</a><button type="button" class="btn" id="co-sortir">Se déconnecter</button></div></div><div class="moi" id="moi" hidden>
- <div class="cadre moi-b moi-bn" id="moi-bn" hidden><h3>Ma Banniérette</h3><div class="pp-c"><button type="button" class="pp-v" id="moi-bn-v" aria-label="Voir ma Banniérette de près"><img alt=""></button><div class="pp-t" id="moi-bn-t"></div></div></div>
+ <div class="cadre moi-b moi-bn" id="moi-bn" hidden><div class="mbn"><button type="button" class="pp-v mbn-ecrin" id="moi-bn-v" aria-label="Voir ma Banniérette de près"><img alt=""><span class="mbn-zoom">Voir de près</span></button><div class="mbn-txt"><h3 class="mbn-kick">Ma Banniérette</h3><div class="pp-t" id="moi-bn-t"></div></div></div></div>
  <div class="cadre moi-b"><h3>Mes Institutions</h3><ul class="moi-inst" id="moi-inst"></ul></div>
  <div class="cadre moi-b"><h3>Mes Demandes</h3><ul class="moi-dem" id="moi-dem"></ul></div>
  <div class="cadre moi-b"><h3>Mes Formulaires</h3><ul class="moi-f"><li><a href="#demande/fonction">Formulaire de Fonction</a></li><li><a href="#demande/documents">Demande d'envoi de Documents</a></li><li><a href="/morale/">Formulaire de Morale</a></li></ul></div>
 </div>
-<div class="large salles">
+<div class="tsec salles-t" id="salles-t" hidden><h2 class="grave"><button type="button" class="salles-bt" id="salles-bt" aria-expanded="true" aria-controls="salles">Les Espaces des Institutions<span class="salles-ch" aria-hidden="true"></span></button></h2><div class="filet"><i></i></div></div>
+<div class="large salles" id="salles">
     <div class="col"><div class="lg"><h3>Organes et Administrations</h3><ul class="prov">
       <li><button type="button" data-e="province-franc">Province Franc</button></li><li><button type="button" data-e="province-gauloise">Province Gauloise</button></li><li><button type="button" data-e="province-transalpine">Province Transalpine</button></li><li><button type="button" data-e="province-corse">Province Corse</button></li><li><button type="button" data-e="province-aquitaine">Province Aquitaine</button></li><li><button type="button" data-e="province-bretonne">Province Bretonne</button></li></ul>
       <div class="sep"></div><ul><li><button type="button" data-e="administration-uelnamonienne">Administration Uelnamonienne</button></li><li><button type="button" data-e="administration-supreme">Administration Suprême</button></li><li><button type="button" data-e="administration-des-conseils">Administration des Conseils</button></li></ul></div></div>
@@ -2749,6 +2759,26 @@ footer::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img
 .moi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;max-width:1180px;margin:22px auto 34px}
 .moi-b{padding:20px 22px}
 .moi-bn{grid-column:1/-1}
+/* Mon Espace : la banniérette dans son écrin */
+#moi-bn{padding:0;overflow:hidden}
+#moi-bn .mbn{display:grid;grid-template-columns:minmax(250px,380px) minmax(0,1fr);align-items:stretch}
+#moi-bn .mbn-ecrin{position:relative;display:grid;place-items:center;padding:44px 40px 58px;width:100%;border:0;cursor:zoom-in;
+  background:radial-gradient(ellipse 62% 48% at 50% 40%,rgba(214,176,92,.34),transparent 70%),radial-gradient(ellipse 90% 40% at 50% 108%,rgba(0,0,0,.55),transparent 70%),linear-gradient(180deg,#0b1647 0%,#000931 55%,#00051c 100%);
+  box-shadow:inset 0 0 0 7px #000931,inset 0 0 0 8px rgba(217,196,140,.55),inset 0 0 0 12px #000931,inset 0 0 0 13px rgba(217,196,140,.25)}
+#moi-bn .mbn-ecrin::before{content:"";position:absolute;inset:auto 22% 34px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);pointer-events:none}
+#moi-bn .mbn-ecrin img{width:min(240px,78%);filter:drop-shadow(0 22px 26px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(0,0,0,.4))}
+#moi-bn .mbn-zoom{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:400 13px/1 Staatliches,Impact,sans-serif;letter-spacing:.2em;color:rgba(243,220,149,.72);transition:color .3s}
+#moi-bn .mbn-ecrin:hover .mbn-zoom,#moi-bn .mbn-ecrin:focus-visible .mbn-zoom{color:#f3dc95}
+#moi-bn .mbn-txt{display:grid;align-content:center;gap:20px;padding:clamp(28px,4.5vw,64px)}
+#moi-bn .mbn-kick{display:flex;align-items:center;gap:16px;margin:0;font:400 16px/1 Staatliches,Impact,sans-serif;letter-spacing:.22em;color:var(--or-t)}
+#moi-bn .mbn-kick::after{content:"";flex:0 1 180px;height:1px;background:linear-gradient(90deg,var(--or),rgba(168,133,51,0))}
+#moi-bn .pp-t{gap:8px}
+#moi-bn .pp-nom{font-size:clamp(30px,3.3vw,44px);margin-top:10px}
+#moi-bn .pp-grade{font-size:clamp(24px,2.5vw,32px)}
+#moi-bn .pp-app{font-size:17px}
+#moi-bn .pp-f{margin-top:16px!important;padding-top:18px!important;border-top:1px solid rgba(168,133,51,.35);gap:10px!important;font-size:17px}
+@media(max-width:760px){#moi-bn .mbn{grid-template-columns:1fr}#moi-bn .mbn-ecrin{padding:34px 24px 54px}#moi-bn .mbn-ecrin img{width:min(210px,62%)}#moi-bn .mbn-txt{padding:26px 22px 30px;justify-items:center;text-align:center}#moi-bn .pp-t{justify-items:center}#moi-bn .mbn-kick::after{display:none}#moi-bn .pp-f{justify-items:center}}
+
 .pp-c{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:clamp(18px,3vw,38px);align-items:center}
 .pp-v{display:block;border:0;padding:0;background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(201,160,74,.22),transparent 70%);cursor:zoom-in;perspective:900px;width:100%}
 .pp-v img{display:block;width:100%;height:auto;aspect-ratio:872/1589;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 18px rgba(60,40,10,.28))}
@@ -3705,8 +3735,9 @@ const PGRA=(()=>{
 let PERMIS=null,ESTADMIN=false,GES=null,ACT=null;const NOMS_E={};
 const qrSrc=q=>{if(!q)return"";let v=q;if(/^data:/.test(q)){const i=q.indexOf(",");v=q.slice(i+1);if(!/^\s*</.test(v))return q}return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(v)};
 document.querySelectorAll(".salles button[data-e]").forEach(b=>{NOMS_E[b.dataset.e]=b.innerHTML.replace(/<br>/g," ").replace(/\s+/g," ").trim()});
+document.addEventListener("click",ev=>{const b=ev.target.closest("#salles-bt");if(!b)return;const o=b.getAttribute("aria-expanded")!=="false";b.setAttribute("aria-expanded",String(!o));document.getElementById("salles").classList.toggle("replie",o)});
 function marque(){document.querySelectorAll(".salles button[data-e]").forEach(b=>b.classList.toggle("permis",!!PERMIS&&PERMIS.includes(b.dataset.e)));
-  $("co-etat").hidden=!PERMIS;$("co-entree").hidden=!!PERMIS;$("co-ini").hidden=!PERMIS;if(window.MOI)MOI.rend();$("co-gestion").hidden=!(PERMIS&&ESTADMIN);$("nl-membre").title=PERMIS?"Connecté au compte PGR":"";if(!PERMIS)return;
+  $("co-etat").hidden=!PERMIS;$("co-entree").hidden=!!PERMIS;$("co-ini").hidden=true;$("salles-t").hidden=!PERMIS;if(!PERMIS){$("salles").classList.remove("replie");$("salles-bt").setAttribute("aria-expanded","true")}if(window.MOI)MOI.rend();$("co-gestion").hidden=!(PERMIS&&ESTADMIN);$("nl-membre").title=PERMIS?"Connecté au compte PGR":"";if(!PERMIS)return;
   const nom=PGRA.nom(),mail=PGRA.mail(),n=PERMIS.length;
   $("co-nom").textContent=nom||mail;$("co-qui").textContent=nom?mail:"";$("co-qui").hidden=!nom;
   const sansCode=!n&&PGRA.niveau()!=="aal2";$("co-sceau").hidden=!sansCode;
