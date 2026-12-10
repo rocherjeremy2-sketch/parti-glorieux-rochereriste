@@ -1277,6 +1277,9 @@ ol.liste .on,ol.liste button:hover,ol.liste a:hover,ol.liste :focus-visible{bord
 <div id="toast" role="status" aria-live="polite"></div>
 
 <style>
+#moi-bn .mbn-act{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:6px}
+#moi-bn .mbn-msg{font:italic 15px/1.4 Georgia,Gelasio,serif;color:var(--doux)}
+@media(max-width:760px){#moi-bn .mbn-act{justify-content:center}}
 /* titre des espaces, une fois connecté : se replie au clic */
 .salles-t{margin:clamp(46px,6vw,84px) auto clamp(24px,3vw,38px)}
 .salles-t h2{font-size:clamp(30px,4vw,50px)}
@@ -1468,7 +1471,7 @@ nav .btn .ini{display:inline-grid;place-items:center;width:27px;height:27px;bord
 <section class="page" id="p-membre">
   <div class="entete"><img loading="lazy" decoding="async" class="sceau" src="img/logo.png" alt=""><h1 class="grave">Espace membre</h1><div class="filet"><i></i></div><p class="salut">Chers Partisans,</p><p>En cette page, vous trouverez, les espaces dédiés à vos institutions.</p><p>Connectez-vous à votre Compte PGR pour accéder directement aux espaces des institutions au sein desquelles vous siégez.</p></div>
   <div class="band" style="padding-top:12px"><div class="compte cadre" id="co-entree"><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR</span><b class="compte-nom">Mon Espace</b><span class="compte-esp">Connectez-vous pour retrouver votre espace personnel, vos demandes et les espaces des institutions au sein desquelles vous siégez.</span></div><div class="compte-act"><button type="button" class="btn p" id="co-ouvrir">Se connecter</button></div></div><div class="compte cadre" id="co-etat" hidden><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR · Connecté</span><b class="compte-nom" id="co-nom"></b><span class="compte-mail" id="co-qui"></span><span class="compte-esp" id="co-nb"></span></div><div class="compte-act"><button type="button" class="btn p" id="co-sceau" hidden>Entrer mon code</button><a class="btn p" href="#gestion" id="co-gestion" hidden>Gestion</a><button type="button" class="btn" id="co-sortir">Se déconnecter</button></div></div><div class="moi" id="moi" hidden>
- <div class="cadre moi-b moi-bn" id="moi-bn" hidden><div class="mbn"><button type="button" class="pp-v mbn-ecrin" id="moi-bn-v" aria-label="Voir ma Banniérette de près"><span class="mbn-faisceau" aria-hidden="true"></span><span class="mbn-scene"><img class="mbn-b" alt=""></span><span class="mbn-zoom">Voir de près</span><i class="mbn-c c1"></i><i class="mbn-c c2"></i><i class="mbn-c c3"></i><i class="mbn-c c4"></i></button><div class="mbn-txt"><h3 class="mbn-kick">Ma Banniérette</h3><div class="mbn-id" id="moi-bn-t"></div></div></div></div>
+ <div class="cadre moi-b moi-bn" id="moi-bn" hidden><div class="mbn"><button type="button" class="pp-v mbn-ecrin" id="moi-bn-v" aria-label="Voir ma Banniérette de près"><span class="mbn-faisceau" aria-hidden="true"></span><span class="mbn-scene"><img class="mbn-b" alt=""></span><span class="mbn-zoom">Voir de près</span><i class="mbn-c c1"></i><i class="mbn-c c2"></i><i class="mbn-c c3"></i><i class="mbn-c c4"></i></button><div class="mbn-txt"><h3 class="mbn-kick">Ma Banniérette</h3><div class="mbn-id" id="moi-bn-t"></div><div class="mbn-act"><button type="button" class="btn p" id="moi-bn-part">Partager ma Banniérette</button><span class="mbn-msg" id="moi-bn-msg" role="status"></span></div></div></div></div>
  <div class="cadre moi-b"><h3>Mes Institutions</h3><ul class="moi-inst" id="moi-inst"></ul></div>
  <div class="cadre moi-b"><h3>Mes Demandes</h3><ul class="moi-dem" id="moi-dem"></ul></div>
  <div class="cadre moi-b"><h3>Mes Formulaires</h3><ul class="moi-f"><li><a href="#demande/fonction">Formulaire de Fonction</a></li><li><a href="#demande/documents">Demande d'envoi de Documents</a></li><li><a href="/morale/">Formulaire de Morale</a></li></ul></div>
@@ -4187,7 +4190,7 @@ var MOI=(()=>{
       try{await PGRA.rest("/rest/v1/depots",{m:"POST",h:{Prefer:"return=minimal"},b:{id:(crypto.randomUUID?crypto.randomUUID():undefined),formulaire:sub,prenom:q.prenom||null,nom:q.nom||null,email:q.email,reponses:R,statut:"recu",source:"site"}});
         f.innerHTML=`<p class="dem-ok">Votre demande a bien été transmise.</p><p>Vous pouvez en suivre la suite dans votre Espace membre.</p><a class="btn" href="/membre/">Mon Espace</a>`;rend(true)}
       catch(e){b.disabled=false;m.textContent="L'envoi n'a pas abouti. Merci de réessayer."}}}
-  return {publique,rend,institution,demande};
+  return {publique,rend,institution,demande,maBanniere:()=>MONBN};
 })();
 
 /* ---------- Vie des institutions : demandes et rapports, séances rhétoriques, registre ---------- */
@@ -4552,6 +4555,38 @@ addEventListener("pointerdown",reveil);addEventListener("keydown",reveil);
 jouer();
 setTimeout(()=>{ecran.classList.add("part");document.body.classList.add("ouvert");setTimeout(()=>ecran.classList.add("fini"),1400)},2600);
 }
+
+/* Partager ma Banniérette : image officielle (banniérette, nom, rang, fonctions) + lien du site */
+(function(){const B=document.getElementById("moi-bn-part");if(!B)return;const msg=t=>{document.getElementById("moi-bn-msg").textContent=t||""};
+ const nomMoi=()=>(document.getElementById("co-nom")||{}).textContent||"";const charge=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u});
+ const lignes=(x,t,max)=>{const w=t.split(" "),L=[];let c="";for(const m of w){const e=c?c+" "+m:m;if(x.measureText(e).width>max&&c){L.push(c);c=m}else c=e}if(c)L.push(c);return L};
+ async function image(){const z=document.getElementById("moi-bn");const etat=window.MOI&&MOI.maBanniere?MOI.maBanniere():null;if(!etat||!window.BN)throw new Error("pas_de_banniere");
+  const L=BN.libelle(etat),nom=nomMoi(),W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  try{await document.fonts.load("400 40px Staatliches");await document.fonts.load("400 40px Gelasio")}catch(e){}
+  /* fond : écrin bleu nuit */
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0d1a52");g.addColorStop(.55,"#000931");g.addColorStop(1,"#00041a");x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W/2,470,40,W/2,470,520);g.addColorStop(0,"rgba(214,176,92,.30)");g.addColorStop(1,"rgba(214,176,92,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(217,196,140,.75)";x.lineWidth=2;x.strokeRect(26,26,W-52,H-52);x.strokeStyle="rgba(217,196,140,.3)";x.strokeRect(38,38,W-76,H-76);
+  x.fillStyle="#d9c48c";for(const[px,py]of[[32,32],[W-32,32],[32,H-32],[W-32,H-32]]){x.save();x.translate(px,py);x.rotate(Math.PI/4);x.fillRect(-7,-7,14,14);x.restore()}
+  /* la banniérette, telle quelle */
+  const u=await BN.vignette(etat,520),bi=await charge(u),bh=640,bw=bh*bi.width/bi.height;x.save();x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=40;x.shadowOffsetY=24;x.drawImage(bi,(W-bw)/2,80,bw,bh);x.restore();
+  /* textes */
+  x.textAlign="center";x.fillStyle="#fffcf5";x.font="400 60px Gelasio, Georgia, serif";let y=820;for(const l of lignes(x,nom,W-160)){x.fillText(l,W/2,y);y+=68}
+  y+=18;x.font="400 34px Staatliches, Impact, sans-serif";const a="RANG "+L.rang,b=L.nom.toUpperCase();const wa=x.measureText(a).width+60,wb=x.measureText(b).width+60,tw=wa+wb,x0=(W-tw)/2;
+  x.fillStyle="#000931";x.fillRect(x0,y-46,tw,66);x.strokeStyle="#d9c48c";x.lineWidth=2;x.strokeRect(x0-5,y-51,tw+10,76);x.fillStyle="rgba(217,196,140,.6)";x.fillRect(x0+wa,y-40,1.5,54);
+  x.fillStyle="#d9c48c";x.fillText(a,x0+wa/2,y);x.fillStyle="#fff3cf";x.fillText(b,x0+wa+wb/2,y);
+  y+=74;x.font="italic 32px Gelasio, Georgia, serif";x.fillStyle="#d9c48c";x.fillText("« "+L.appellation+" »",W/2,y);
+  y+=60;x.font="400 30px Gelasio, Georgia, serif";x.fillStyle="#efe6d3";for(const f of L.fonctions){for(const l of lignes(x,f,W-180)){x.fillText(l,W/2,y);y+=40}y+=8}
+  x.font="400 26px Staatliches, Impact, sans-serif";x.fillStyle="rgba(217,196,140,.85)";x.fillText("PARTI GLORIEUX ROCHERÉRISTE  ·  PARTI-GLORIEUX-ROCHERERISTE.FR",W/2,H-70);
+  return await new Promise(ok=>c.toBlob(ok,"image/png"))}
+ B.addEventListener("click",async()=>{B.disabled=true;msg("Préparation de l'image…");
+  try{const bl=await image(),nom=(nomMoi()||"banniérette").replace(/[^A-Za-zÀ-ÿ0-9 -]/g,"").trim(),f=new File([bl],"Banniérette "+nom+".png",{type:"image/png"});
+   const lien=location.origin.includes("parti-glorieux-rochereriste")?location.origin+"/":"https://parti-glorieux-rochereriste.fr/";
+   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Parti Glorieux Rocherériste",text:"Ma Banniérette du Parti Glorieux Rocherériste — "+lien});msg("")}
+   else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+     try{await navigator.clipboard.writeText(lien)}catch(e){}msg("L'image est téléchargée, et le lien du site est copié : vous pouvez les envoyer ensemble.")}}
+  catch(e){if(e&&e.name==="AbortError")msg("");else{console.warn("partage",e);msg("Le partage n'a pas pu se faire. Réessayez.")}}
+  finally{B.disabled=false}})})();
 </script>
 <script>
 /* Pages publiques des institutions : actualités, textes rendus publics, éléments propres à chaque institution, saisine, Constitution */
