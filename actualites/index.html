@@ -724,7 +724,7 @@ function dessiner(){
 // ---------- textes et états ----------
 function fonctions(){const I=I_(),T=T_(),L=[];
  if(st.type==="inst")L.push(I.seul?I.n:(I.roles.find(r=>r.k===st.role)||I.roles[0]).l+" "+I.de);
- if(aT())L.push(T.n+" · "+PV()[1]);
+ if(aT())L.push((st.lieu&&T.k==="accordeur"?"Accordeur de la Citée de "+st.lieu:T.n)+" · "+PV()[1]);
  return L.length?L:["Sans fonction"];
 }
 function textes(){
@@ -844,7 +844,7 @@ function propre(o){const s=Object.assign({},ETAT0,o||{});s.r=Math.max(0,Math.min
 function avec(s,fn){const sauve=Object.assign({},st);Object.assign(st,propre(s));try{return fn()}finally{Object.assign(st,sauve)}}
 const IMG=new Map();
 const image=u=>{if(!IMG.has(u))IMG.set(u,new Promise((ok,ko)=>{const i=new Image();i.decoding="async";i.onload=()=>ok(i);i.onerror=ko;i.src=u}));return IMG.get(u)};
-async function composer(s,larg){await charger();const E=avec(s,etat),k=(larg||300)/W,c=document.createElement("canvas");c.width=Math.round(W*k);c.height=Math.round(H*k);
+async function composer(s,larg){await charger();const E=avec(s&&s.porte==="inst"?Object.assign({},s,{cum:false}):s,etat),k=(larg||300)/W,c=document.createElement("canvas");c.width=Math.round(W*k);c.height=Math.round(H*k);
  const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
  const L=await Promise.all(SLOTS.map(sl=>E[sl]?image(D.L[E[sl]][0]).then(i=>[sl,i,D.L[E[sl]]]):null));
  for(const l of L){if(!l)continue;const[sl,i,b]=l;x.save();if(sl==="fab"){x.shadowColor="rgba(60,40,10,.28)";x.shadowBlur=16*k;x.shadowOffsetY=12*k;}x.drawImage(i,b[1]*k,b[2]*k,b[3]*k,b[4]*k);x.restore();}
