@@ -3703,7 +3703,7 @@ const PGRA=(()=>{
     const r=await fetch(B+ch,{method:o.m||"GET",headers:h,body:o.b?JSON.stringify(o.b):undefined});const x=await r.text();let j=null;try{j=x?JSON.parse(x):null}catch(e){}
     if(!r.ok){const er=new Error("pgr");er.code=(j&&(j.error_code||j.erreur||j.error))||String(r.status);throw er}return j}
   const sess=(j,mail,nom)=>({at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-60)*1000,mail:mail,nom:nom||""});
-  const charge=t=>{try{const p=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(atob(p+"=".repeat((4-p.length%4)%4)))}catch(e){return{}}};
+  const charge=t=>{try{const p=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");const b=atob(p+"=".repeat((4-p.length%4)%4));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}catch(e){return{}}};
   const aal=t=>charge(t).aal;
   /* retour de Google : la session arrive dans l'adresse */
   let RETOUR=null;
