@@ -421,6 +421,7 @@ body.ouvert .hampe.an{transition-duration:1.6s}
 .formes a:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 18px 26px -16px rgba(29,24,16,.55)}
 </style>
 <section class="page" id="p-recrutement">
+  <div class="invh" id="invh" hidden></div>
   <div class="entete"><img loading="lazy" decoding="async" class="sceau" src="img/logo.png" alt=""><h1 class="grave">Le Recrutement</h1><div class="filet"><i></i></div><p class="salut">Chers Partisans,</p><p>En cette page, vous trouverez, les espaces dédiés au Recrutement pour intégrer le Parti Glorieux Rocherériste ainsi qu'aux recrutements internes destinés aux membres souhaitant occuper des fonctions au sein du Parti Glorieux Rocherériste.</p>
     <div class="large choix">
       <a class="cadre" href="#rec-1"><span class="k">I | Le Recrutement</span><b>Rejoindre le Parti</b><span>Futurs Partisans : les étapes pour intégrer le Parti Glorieux Rocherériste.</span><i>↓</i></a>
@@ -1523,6 +1524,27 @@ nav .btn .ini{display:inline-grid;place-items:center;width:27px;height:27px;bord
 .inv-sec:hover{background:rgba(255,255,255,.14)}
 .inv-l{width:100%;margin-top:10px;font:14px/1.3 ui-monospace,Menlo,Consolas,monospace;padding:10px 14px;border-radius:999px;border:1px solid rgba(217,184,102,.5);background:rgba(255,255,255,.08);color:#fff4d2}
 .inv-msg:empty{display:none}
+.mx-inv .inv-sw{display:flex;align-items:center;gap:12px;margin-top:14px;cursor:pointer;font:400 14px/1.35 Georgia,Gelasio,serif;color:#e6d7ab}
+.inv-sw input{position:absolute;opacity:0;pointer-events:none}
+.inv-sw-i{flex:none;position:relative;width:44px;height:24px;border-radius:12px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(217,184,102,.5);transition:background .25s}
+.inv-sw-i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#cdbf98;transition:transform .25s var(--ease),background .25s}
+.inv-sw input:checked+.inv-sw-i{background:linear-gradient(180deg,#f6e3a6,#d4b062)}
+.inv-sw input:checked+.inv-sw-i::after{transform:translateX(20px);background:#000931}
+.inv-sw input:focus-visible+.inv-sw-i{outline:2px solid #f3dc95;outline-offset:2px}
+.inv-voir{display:inline-block;margin-top:8px;font:italic 13.5px/1.3 Georgia,Gelasio,serif;color:#d9b866;text-decoration:underline;text-underline-offset:3px}
+.invh{max-width:980px;margin:0 auto 34px;padding:0 20px;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.invh.vu{opacity:1;transform:none}
+.invh-c{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,40px);padding:clamp(20px,3vw,34px) clamp(20px,3.4vw,44px);border-radius:22px;color:#efe4c4;background:radial-gradient(ellipse 50% 90% at 14% 50%,rgba(243,220,149,.2),transparent 70%),linear-gradient(120deg,#13226a,#000931 72%);box-shadow:inset 0 0 0 1px rgba(217,184,102,.45),0 30px 50px -30px rgba(0,9,49,.7)}
+.invh-bn img{display:block;width:clamp(96px,14vw,150px);height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
+.invh-t{display:grid;gap:6px;justify-items:start}
+.invh-k{font:400 13px/1 Staatliches,Impact,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d9b866}
+.invh-n{font:400 clamp(30px,4vw,46px)/1 Staatliches,Impact,sans-serif;letter-spacing:.03em;color:#f6e7b8}
+.invh-r{font:400 15px/1 Staatliches,Impact,sans-serif;letter-spacing:.14em;color:#f3dc95}
+.invh-f{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:3px;font:15.5px/1.4 Georgia,Gelasio,serif;color:#e6d7ab}
+.invh-f li::before{content:"◆";margin-right:8px;font-size:10px;color:#d9b866;vertical-align:2px}
+.invh-l{font:italic 15px/1.4 Georgia,Gelasio,serif;color:#e6d7ab}
+.invh-t .btn{margin:10px 0 0}
+@media(max-width:640px){.invh-c{grid-template-columns:1fr;justify-items:center;text-align:center}.invh-t{justify-items:center}}
 .inv-msg{margin:8px 0 0}
 .inv-msg{font:italic 14px/1.3 Georgia,Gelasio,serif;color:#f3dc95}
 .inv-chiffres{display:flex;gap:clamp(14px,2vw,26px)}
@@ -1741,7 +1763,7 @@ nav .btn .ini{display:inline-grid;place-items:center;width:27px;height:27px;bord
   <div class="band" style="padding-top:12px"><div class="compte cadre" id="co-entree"><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR</span><b class="compte-nom">Mon Espace</b><span class="compte-esp">Connectez-vous pour retrouver votre espace personnel, vos demandes et les espaces des institutions au sein desquelles vous siégez.</span></div><div class="compte-act"><button type="button" class="btn p" id="co-ouvrir">Se connecter</button></div></div><div class="compte cadre" id="co-etat" hidden><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR · Connecté</span><b class="compte-nom" id="co-nom"></b><span class="compte-mail" id="co-qui"></span><span class="compte-esp" id="co-nb"></span></div><div class="compte-act"><button type="button" class="btn p" id="co-sceau" hidden>Entrer mon code</button><a class="btn p" href="#gestion" id="co-gestion" hidden>Gestion</a><button type="button" class="btn" id="co-sortir">Se déconnecter</button></div></div><div class="moi" id="moi" hidden>
  <div class="cadre moi-b moi-bn" id="moi-bn" hidden><div class="mbn"><button type="button" class="pp-v mbn-ecrin" id="moi-bn-v" aria-label="Voir ma Banniérette de près"><span class="mbn-faisceau" aria-hidden="true"></span><span class="mbn-scene"><img class="mbn-b" alt=""></span><span class="mbn-zoom">Voir de près</span><i class="mbn-c c1"></i><i class="mbn-c c2"></i><i class="mbn-c c3"></i><i class="mbn-c c4"></i></button><div class="mbn-txt"><h3 class="mbn-kick">Ma Banniérette</h3><div class="mbn-id" id="moi-bn-t"></div><div class="mbn-act"><button type="button" class="btn p" id="moi-bn-part">Partager ma Banniérette</button><span class="mbn-msg" id="moi-bn-msg" role="status"></span></div></div></div></div>
  <div class="mx mx-inv" id="moi-inv" hidden><div class="inv-tx"><span class="mx-k">Inviter au Parti</span><h3>Mon Lien d'invitation</h3><p>Les adhésions venues de votre lien sont comptées ici.</p></div>
-  <div class="inv-lien"><div class="inv-act"><button type="button" class="mx-b or inv-gr" id="inv-cop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span>Copier mon lien</span></button><button type="button" class="mx-b inv-gr inv-sec" id="inv-part"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Partager</span></button></div><input class="inv-l" id="inv-l" readonly tabindex="-1" aria-label="Mon lien d'invitation" hidden><p class="inv-msg" id="inv-msg" role="status"></p></div>
+  <div class="inv-lien"><div class="inv-act"><button type="button" class="mx-b or inv-gr" id="inv-cop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span>Copier mon lien</span></button><button type="button" class="mx-b inv-gr inv-sec" id="inv-part"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Partager</span></button></div><label class="inv-sw"><input type="checkbox" id="inv-fiche"><span class="inv-sw-i" aria-hidden="true"></span><span>Montrer mon nom et ma Banniérette sur ma page d'invitation</span></label><a class="inv-voir" id="inv-voir" target="_blank" rel="noopener">Voir ma page d'invitation</a><input class="inv-l" id="inv-l" readonly tabindex="-1" aria-label="Mon lien d'invitation" hidden><p class="inv-msg" id="inv-msg" role="status"></p></div>
   <div class="inv-chiffres"><div><b id="inv-a">0</b><span>Formulaires de Sélection déposés</span></div><div><b id="inv-c">0</b><span>Comptes PGR ouverts</span></div></div></div>
  <div class="mz mz-rat" id="moi-rat" hidden><div class="mz-fond" aria-hidden="true"><i class="mz-faisceau"></i></div>
   <div class="rat-g"><div class="rat-scene" id="rat-carte"></div>
@@ -4029,6 +4051,7 @@ const PGRA=(()=>{
       return(await api("/rest/v1/acces_espaces?select=espace&membre=eq."+charge(t).sub,{},t)).map(x=>x.espace)},
     async estAdmin(){const t=await jeton();if(!t)return false;try{return(await api("/rest/v1/admins?select=membre&membre=eq."+charge(t).sub,{},t)).length>0}catch(e){return false}},
     async rest(ch,o){const t=await jeton();if(!t){const er=new Error("pgr");er.code="connexion_requise";throw er}return api(ch,o,t)},
+    async pub(ch,b){return api(ch,{m:"POST",b:b||{}})},
     async fn(nom,b){const t=await jeton();return api("/functions/v1/"+nom,{m:"POST",b:b},t)},
     async oubli(email){return api("/functions/v1/pgr-compte",{m:"POST",b:{action:"oubli",email:email}})},
     async televerse(seau,chemin,f){const t=await jeton();const r=await fetch(B+"/storage/v1/object/"+seau+"/"+chemin.split("/").map(encodeURIComponent).join("/"),{method:"POST",headers:{apikey:K,Authorization:"Bearer "+t,"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f});if(!r.ok){const er=new Error("pgr");er.code="televersement_"+r.status;throw er}},
@@ -4514,12 +4537,15 @@ var MEM=(()=>{
   /* ----- lien d'invitation ----- */
   const lienInv=()=>SITE+"/recrutement/?invite="+P.code;
   const compte=(el,v)=>{const d=+el.textContent||0;if(d===v){el.textContent=v;return}const t0=performance.now();const pas=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(d+(v-d)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(pas)};requestAnimationFrame(pas)};
-  function rendInv(){montre("moi-inv");$("inv-l").value=lienInv();$("inv-l").hidden=true;$("inv-msg").textContent="";
+  function rendInv(){montre("moi-inv");$("inv-l").value=lienInv();$("inv-l").hidden=true;$("inv-fiche").checked=!!P.fiche_publique;$("inv-voir").href=lienInv();$("inv-msg").textContent="";
     R("mes_invitations").then(r=>{const x=(r&&r[0])||{};compte($("inv-a"),+x.adhesions||0);compte($("inv-c"),+x.comptes||0)}).catch(()=>{})}
   const copie=async(txt,el,msg)=>{const b=$("inv-cop"),lab=b.querySelector("span");
     try{await navigator.clipboard.writeText(txt);b.classList.add("ok");lab.textContent="Lien copié";msg.textContent="";setTimeout(()=>{b.classList.remove("ok");lab.textContent="Copier mon lien"},2400)}
     catch(e){el.hidden=false;el.value=txt;el.focus();el.select();let fait=false;try{fait=document.execCommand("copy")}catch(_){}
       if(fait){el.hidden=true;b.classList.add("ok");lab.textContent="Lien copié";setTimeout(()=>{b.classList.remove("ok");lab.textContent="Copier mon lien"},2400)}else msg.textContent="Le lien est sélectionné : copiez-le."}};
+  $("inv-fiche").addEventListener("change",async e=>{const c=e.target,m=$("inv-msg");c.disabled=true;
+    try{const v=await R("profil_fiche",{p_publique:c.checked});P.fiche_publique=!!v;m.textContent=v?"Votre nom et votre Banniérette apparaissent sur votre page d'invitation.":"Votre page d'invitation ne montre plus votre nom.";setTimeout(()=>{m.textContent=""},3200)}
+    catch(er){c.checked=!c.checked;m.textContent=msgErr(er)}c.disabled=false});
   $("inv-cop").addEventListener("click",()=>{if(P)copie(lienInv(),$("inv-l"),$("inv-msg"))});
   $("inv-part").addEventListener("click",async()=>{if(!P)return;const u=lienInv();
     if(navigator.share){try{await navigator.share({title:"Parti Glorieux Rocherériste",url:u});return}catch(e){if(e&&e.name==="AbortError")return}}
@@ -4741,6 +4767,17 @@ var MEM=(()=>{
 })();
 
 /* ---------- Vie des institutions : demandes et rapports, séances rhétoriques, registre ---------- */
+/* ---------- Page de recrutement : le Partisan qui invite ---------- */
+(()=>{const z=$("invh");if(!z)return;let c=null;try{c=new URLSearchParams(location.search).get("invite")}catch(e){}
+  if(!c&&window.PGR_INVITE)c=PGR_INVITE();if(!c||!/^[A-Za-z2-9]{8}$/.test(c))return;
+  const citee=(pid,f)=>{const L=pid==="gauloise"?CI:pid==="franc"?CIF:pid==="transalpine"?CITA:pid==="bretonne"?CIBR:null,C=L&&f?L.find(x=>x.f===f):null;return C?"Citée "+(pid==="gauloise"?C.n:avec(C.n)):""};
+  PGRA.pub("/rest/v1/rpc/invitation_hote",{p_code:c}).then(async r=>{const h=r&&r[0];if(!h)return;
+    const nom=[h.nom,h.prenom].filter(Boolean).join(" "),L=h.bannierette&&window.BN?BN.libelle(h.bannierette):null,pv=PROV.find(v=>v.id===h.province);
+    const lieu=[citee(h.province,h.citee),pv?pv.nom:""].filter(Boolean).join(" · ");
+    z.innerHTML=`<div class="invh-c">${h.bannierette?`<div class="invh-bn"><img alt="Banniérette de ${esc(nom)}"></div>`:""}<div class="invh-t"><span class="invh-k">Vous êtes invité par</span><b class="invh-n">${esc(nom)}</b>${L?`<span class="invh-r">Rang ${esc(L.rang)} · ${esc(L.nom)}</span><ul class="invh-f">${L.fonctions.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}${lieu&&!(L&&L.fonctions.length)?`<span class="invh-l">${esc(lieu)}</span>`:""}<a class="btn p" href="#rec-1">Rejoindre le Parti</a></div></div>`;
+    z.hidden=false;requestAnimationFrame(()=>z.classList.add("vu"));
+    const im=z.querySelector(".invh-bn img");if(im){try{await BNV.rend(im,h.bannierette,360)}catch(e){im.parentElement.remove()}}}).catch(()=>{})})();
+
 /* documents joints aux échanges : lien de téléchargement signé à la demande */
 (()=>{const signe=async a=>{if(a.dataset.u)return a.href;const U=await PGRA.signe("espaces",[a.dataset.c],900);const u=U&&U[0];if(u){a.href=u;a.dataset.u="1"}return u};
   ["pointerenter","focusin","touchstart"].forEach(t=>document.addEventListener(t,e=>{const a=e.target&&e.target.closest&&e.target.closest(".vie-pj-a");if(a&&!a.dataset.u)signe(a).catch(()=>{})},{capture:true,passive:true}));
