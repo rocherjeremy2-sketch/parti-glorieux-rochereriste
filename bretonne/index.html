@@ -1472,6 +1472,164 @@ nav .btn .ini{display:inline-grid;place-items:center;width:27px;height:27px;bord
   <div class="entete"><img loading="lazy" decoding="async" class="sceau" src="img/logo.png" alt=""><h1 class="grave">Espace membre</h1><div class="filet"><i></i></div><p class="salut">Chers Partisans,</p><p>En cette page, vous trouverez, les espaces dédiés à vos institutions.</p><p>Connectez-vous à votre Compte PGR pour accéder directement aux espaces des institutions au sein desquelles vous siégez.</p></div>
   <div class="band" style="padding-top:12px"><div class="compte cadre" id="co-entree"><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR</span><b class="compte-nom">Mon Espace</b><span class="compte-esp">Connectez-vous pour retrouver votre espace personnel, vos demandes et les espaces des institutions au sein desquelles vous siégez.</span></div><div class="compte-act"><button type="button" class="btn p" id="co-ouvrir">Se connecter</button></div></div><div class="compte cadre" id="co-etat" hidden><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR · Connecté</span><b class="compte-nom" id="co-nom"></b><span class="compte-mail" id="co-qui"></span><span class="compte-esp" id="co-nb"></span></div><div class="compte-act"><button type="button" class="btn p" id="co-sceau" hidden>Entrer mon code</button><a class="btn p" href="#gestion" id="co-gestion" hidden>Gestion</a><button type="button" class="btn" id="co-sortir">Se déconnecter</button></div></div><div class="moi" id="moi" hidden>
  <div class="cadre moi-b moi-bn" id="moi-bn" hidden><div class="mbn"><button type="button" class="pp-v mbn-ecrin" id="moi-bn-v" aria-label="Voir ma Banniérette de près"><span class="mbn-faisceau" aria-hidden="true"></span><span class="mbn-scene"><img class="mbn-b" alt=""></span><span class="mbn-zoom">Voir de près</span><i class="mbn-c c1"></i><i class="mbn-c c2"></i><i class="mbn-c c3"></i><i class="mbn-c c4"></i></button><div class="mbn-txt"><h3 class="mbn-kick">Ma Banniérette</h3><div class="mbn-id" id="moi-bn-t"></div><div class="mbn-act"><button type="button" class="btn p" id="moi-bn-part">Partager ma Banniérette</button><span class="mbn-msg" id="moi-bn-msg" role="status"></span></div></div></div></div>
+ <div class="cadre moi-b moi-inv" id="moi-inv" hidden><div class="inv-g"><div class="inv-t"><h3>Mon Lien d'invitation</h3><p class="inv-n" id="inv-n"></p></div><div class="inv-l"><code id="inv-l"></code></div><div class="inv-act"><button type="button" class="btn p" id="inv-part">Partager</button><button type="button" class="btn" id="inv-cop">Copier le lien</button></div></div><p class="mbn-msg inv-msg" id="inv-msg" role="status"></p></div>
+ <div class="cadre moi-b moi-rat" id="moi-rat" hidden><div class="rat-tete"><h3>Mon Rattachement</h3><p class="rat-com" id="rat-com"></p><button type="button" class="rat-chg" id="rat-chg" hidden>Changer de commune</button></div>
+  <div class="rat-choix" id="rat-choix" hidden><label for="rat-q">Votre commune</label><div class="rat-rech"><input id="rat-q" type="search" autocomplete="off" spellcheck="false" placeholder="Ex. : Loudes, 43320" role="combobox" aria-expanded="false" aria-controls="rat-sug"><ul class="sug" id="rat-sug" role="listbox"></ul></div><p class="mbn-msg" id="rat-msg" role="status"></p></div>
+  <div class="q-terr cm-res rat-terr" id="rat-terr"></div>
+  <ul class="rat-tit" id="rat-tit"></ul></div>
+ <div class="cadre moi-b moi-fil" id="moi-fil" hidden><h3>La Vie de mon Territoire</h3><div class="fil-c" id="fil-c"></div></div>
+ <div class="cadre moi-b moi-ech" id="moi-ech" hidden><h3>L'Espace de mon Échelon</h3><div class="ecl-c" id="ecl-c"></div></div>
+ <div class="cadre moi-b moi-cor" id="moi-cor" hidden><div class="cor-tete"><h3>Ma Correspondance</h3><p class="cor-code">Votre code de correspondant : <b id="cor-code"></b></p></div>
+  <div class="cor-g"><aside class="cor-l"><form class="cor-aj" id="cor-aj" autocomplete="off"><label for="cor-c">Ajouter un correspondant</label><div class="cor-aj-l"><input id="cor-c" name="c" maxlength="8" placeholder="Son code" spellcheck="false"><button class="btn" type="submit">Ajouter</button></div><p class="mbn-msg" id="cor-msg" role="status"></p></form><div id="cor-liste"></div><div class="cor-new"><button type="button" class="btn" id="cor-ncercle">Nouveau cercle</button><button type="button" class="btn" id="cor-ntrav" hidden>Nouveau groupe de travail</button></div></aside>
+  <section class="cor-f" id="cor-f"><p class="cor-vide">Choisissez un correspondant, un cercle ou un groupe de travail.</p></section>
+<style>
+/* Mon Espace : invitation, rattachement, vie du territoire, échelon, correspondance */
+.moi-inv,.moi-rat,.moi-fil,.moi-ech,.moi-cor{grid-column:1/-1}
+.moi-b [hidden]{display:none!important}
+.rat-terr .cm-p .boite{min-height:170px}
+.rat-terr .cm-sil{width:min(100%,calc(170px * var(--r)))}
+.rat-terr .cm-p h3{font-size:14px}
+.rat-terr .cm-p .val{font-size:16px}
+#cor-liste{display:grid;gap:14px}
+.moi-b h4{margin:0 0 8px;font:400 15px/1.1 Staatliches,Impact,sans-serif;letter-spacing:.14em;color:var(--or-t);text-transform:uppercase}
+.moi-b label{font:700 14.5px/1.3 Georgia,Gelasio,serif;color:var(--ink)}
+.moi-b input:not([type=checkbox]),.moi-b textarea,.moi-b select{font:16px/1.4 Georgia,Gelasio,serif;padding:10px 12px;border:1px solid rgba(29,24,16,.55);background:#fffdf8;color:var(--ink);border-radius:0;width:100%;box-sizing:border-box}
+.moi-b input:focus,.moi-b textarea:focus,.moi-b select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(168,133,51,.25)}
+.moi-b .btn{margin:0}
+.moi-b .btn.mini{min-height:38px;padding:8px 14px;font-size:15px}
+/* invitation */
+.inv-g{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 18px}
+.inv-t{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.inv-t h3{margin:0}
+.inv-n{margin:0;font:italic 14px/1.4 Georgia,Gelasio,serif;color:var(--doux)}
+.inv-l code{display:block;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--bleu);background:#fffdf8;border:1px dashed rgba(168,133,51,.7);padding:11px 14px;overflow-wrap:anywhere;user-select:all}
+.inv-act{display:flex;gap:10px;flex-wrap:wrap}
+.inv-msg:empty{display:none}
+.inv-msg{margin:10px 0 0}
+@media(max-width:900px){.inv-g{grid-template-columns:1fr}}
+/* rattachement */
+.rat-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.rat-tete h3{margin:0}
+.rat-com{margin:0;font:16px/1.3 Georgia,Gelasio,serif;color:var(--doux)}
+.rat-chg{background:none;border:0;padding:0;font:italic 14px/1.3 Georgia,Gelasio,serif;color:var(--or-t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rat-choix{display:grid;gap:8px;max-width:560px;margin:0 0 14px}
+.rat-rech{position:relative}
+.rat-rech .sug{left:0;right:0;top:100%;margin-top:4px}
+.rat-rech .sug:empty{display:none}
+.rat-rech .sug li.on{background:#f3ead6}
+.cm-res.rat-terr{margin:6px 0 0}
+.rat-tit{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rat-tit:empty{display:none}
+.rat-t{position:relative;display:grid;align-content:start;gap:6px;padding:16px 16px 18px;background:#fffdf8;border:1px solid rgba(168,133,51,.55);box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px rgba(168,133,51,.25)}
+.rat-niv{font:400 13px/1.25 Staatliches,Impact,sans-serif;letter-spacing:.14em;color:var(--or-t);text-transform:uppercase}
+.rat-qui{font:700 17px/1.3 Georgia,Gelasio,serif;color:var(--ink)}
+.rat-vac{font:italic 15px/1.3 Georgia,Gelasio,serif;color:var(--doux)}
+.rat-t .btn{justify-self:start;margin-top:6px}
+.rat-f{display:grid;gap:8px;margin-top:8px}
+.rat-f .note{margin:0}
+.rat-fa{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.rat-tit{grid-template-columns:1fr}}
+/* vie du territoire : trois étages en cascade */
+.fil-c{display:grid;gap:0}
+.fil-n{position:relative;padding:0 0 22px 26px;margin-left:calc(var(--d,0) * 26px)}
+.fil-n[data-n="terre"]{--d:1}.fil-n[data-n="citee"]{--d:2}
+.fil-n::before{content:"";position:absolute;left:7px;top:10px;bottom:0;width:1px;background:linear-gradient(var(--or),rgba(168,133,51,.15))}
+.fil-n:last-child::before{bottom:auto;height:calc(100% - 30px)}
+.fil-n::after{content:"";position:absolute;left:2px;top:6px;width:9px;height:9px;transform:rotate(45deg);background:var(--or);box-shadow:0 0 0 3px var(--carte)}
+.fil-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px}
+.fil-niv{font:400 13px/1 Staatliches,Impact,sans-serif;letter-spacing:.2em;color:#fff;background:var(--bleu);padding:5px 9px 4px}
+.fil-h b{font:400 21px/1.1 Staatliches,Impact,sans-serif;letter-spacing:.06em;color:var(--bord)}
+.fil-h small{font:italic 14px/1.3 Georgia,Gelasio,serif;color:var(--doux)}
+.fil-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fil-col{background:#fffdf8;border:1px solid rgba(168,133,51,.4);padding:12px 14px}
+.fil-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fil-i{display:grid;gap:3px;padding:0 0 10px;border-bottom:1px dashed rgba(168,133,51,.45);transition:background .4s}
+.fil-i:last-child{border-bottom:0;padding-bottom:0}
+.fil-i time{font:400 13px/1 Staatliches,Impact,sans-serif;letter-spacing:.1em;color:var(--or-t)}
+.fil-i b{font:700 15.5px/1.35 Georgia,Gelasio,serif}
+.fil-i p{margin:0;font:14.5px/1.45 Georgia,Gelasio,serif;color:var(--ink);white-space:pre-line}
+.fil-suit{justify-self:start;background:none;border:0;padding:0;font:italic 13.5px/1.35 Georgia,Gelasio,serif;color:var(--or-t);cursor:pointer;text-align:left}
+.fil-suit::before{content:"↳ "}
+.fil-suit:hover{text-decoration:underline}
+.fil-i.eclat{animation:filEclat 1.6s var(--ease)}
+@keyframes filEclat{0%,40%{background:rgba(217,196,140,.55)}100%{background:transparent}}
+.fil-rien{margin:0;font:italic 14px/1.4 Georgia,Gelasio,serif;color:var(--doux)}
+@media(max-width:900px){.fil-cols{grid-template-columns:1fr}.fil-n{margin-left:calc(var(--d,0) * 12px)}}
+/* espace de l'échelon */
+.ecl-c{display:grid;gap:22px}
+.ecl-b{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.ecl-b>h4{grid-column:1/-1;margin:0;font-size:17px;color:var(--bord)}
+.ecl-f{display:grid;gap:8px;align-content:start;background:#fffdf8;border:1px solid rgba(168,133,51,.4);padding:14px 16px}
+.ecl-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.ecl-f .btn{justify-self:start;margin-top:4px}
+.ecl-l{display:grid;gap:14px;align-content:start}
+.ecl-l ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ecl-p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:0 0 8px;border-bottom:1px dashed rgba(168,133,51,.45);font:15px/1.35 Georgia,Gelasio,serif}
+.ecl-p small{grid-column:1;color:var(--or-t);font:400 12.5px/1 Staatliches,Impact,sans-serif;letter-spacing:.1em}
+.ecl-p .ecl-x{grid-row:1/3;grid-column:2}
+.ecl-x{background:none;border:1px solid rgba(105,0,0,.5);color:var(--bord);font:400 13px/1 Staatliches,Impact,sans-serif;letter-spacing:.08em;padding:6px 9px;cursor:pointer}
+.ecl-r details{width:100%;max-width:none;margin:0;border:1px solid rgba(168,133,51,.4);background:#fffdf8;box-shadow:none}
+.ecl-r summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;cursor:pointer;list-style:none;font:15px/1.35 Georgia,Gelasio,serif;text-transform:none;letter-spacing:normal;color:var(--ink)}
+.ecl-r summary b{font:700 15px/1.35 Georgia,Gelasio,serif;text-transform:none;letter-spacing:normal}
+.ecl-r summary::after{display:none}
+.ecl-r summary::-webkit-details-marker{display:none}
+.ecl-r summary small{color:var(--doux);font-style:italic}
+.ecl-r summary time{grid-row:1/3;grid-column:2;font:400 12.5px/1 Staatliches,Impact,sans-serif;letter-spacing:.1em;color:var(--or-t)}
+.ecl-r details.nl summary b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--bord);vertical-align:middle}
+.ecl-r details p{margin:0;padding:0 12px 12px;font:15px/1.5 Georgia,Gelasio,serif;white-space:pre-line}
+@media(max-width:900px){.ecl-b{grid-template-columns:1fr}.ecl-g{grid-template-columns:1fr}}
+/* correspondance */
+.cor-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin-bottom:14px}
+.cor-tete h3{margin:0}
+.cor-code{margin:0;font:15px/1.3 Georgia,Gelasio,serif;color:var(--doux)}
+.cor-code b{font:400 19px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--bleu);user-select:all}
+.cor-g{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:16px;min-height:480px}
+.cor-l{display:grid;align-content:start;gap:14px;padding-right:16px;border-right:1px solid rgba(168,133,51,.4)}
+.cor-aj{display:grid;gap:6px}
+.cor-aj-l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.cor-aj-l input{text-transform:uppercase;letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace}
+.cor-aj-l .btn{min-height:44px;padding:8px 14px;font-size:15px}
+.cor-aj .mbn-msg:empty{display:none}
+.cor-l ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cor-it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;width:100%;text-align:left;background:none;border:1px solid transparent;padding:9px 10px;cursor:pointer;font:15.5px/1.3 Georgia,Gelasio,serif;color:var(--ink)}
+.cor-it small{grid-column:1;color:var(--doux);font-size:13px;font-style:italic}
+.cor-it:hover{background:#fbf5e6;border-color:rgba(168,133,51,.35)}
+.cor-it.on{background:#f3ead6;border-color:rgba(168,133,51,.7)}
+.cor-nl{grid-row:1/3;grid-column:2;min-width:22px;padding:3px 7px;border-radius:11px;background:var(--bord);color:#fff;font:700 12px/1.2 Georgia,Gelasio,serif;text-align:center}
+.cor-dem{display:grid;gap:6px;padding:10px 12px;background:#fffdf8;border:1px dashed rgba(168,133,51,.7);font:15px/1.35 Georgia,Gelasio,serif}
+.cor-dem div{display:flex;gap:8px;flex-wrap:wrap}
+.cor-att{font:italic 14px/1.4 Georgia,Gelasio,serif;color:var(--doux);margin:0}
+.cor-new{display:flex;flex-wrap:wrap;gap:8px}
+.cor-new .btn{min-height:42px;padding:8px 14px;font-size:15px}
+.cor-f{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:480px}
+.cor-vide{align-self:center;justify-self:center;margin:0;font:italic 16px/1.5 Georgia,Gelasio,serif;color:var(--doux);text-align:center;max-width:340px;grid-row:1/-1}
+.cor-fh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;padding:0 0 10px;border-bottom:1px solid rgba(168,133,51,.4)}
+.cor-fh b{font:400 21px/1.1 Staatliches,Impact,sans-serif;letter-spacing:.06em;color:var(--bord)}
+.cor-fh small{display:block;font:italic 13.5px/1.35 Georgia,Gelasio,serif;color:var(--doux)}
+.cor-fa{display:flex;gap:8px}
+.cor-msgs{list-style:none;margin:0;padding:14px 4px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:440px;min-height:260px}
+.cor-m{display:flex}
+.cor-m.mien{justify-content:flex-end}
+.cor-b{min-width:180px;max-width:78%;display:grid;gap:3px;padding:9px 12px 8px;background:#fffdf8;border:1px solid rgba(29,24,16,.25)}
+.cor-m.mien .cor-b{background:#efe4cc;border-color:rgba(168,133,51,.6)}
+.cor-b b{font:700 13.5px/1.2 Georgia,Gelasio,serif;color:var(--or-t)}
+.cor-b p{margin:0;font:15.5px/1.45 Georgia,Gelasio,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.cor-b i{color:var(--doux)}
+.cor-pied{white-space:nowrap;display:flex;gap:10px;align-items:center;justify-content:flex-end;font:12.5px/1 Georgia,Gelasio,serif;color:var(--doux)}
+.cor-x{background:none;border:0;padding:0;font:italic 12.5px/1 Georgia,Gelasio,serif;color:var(--doux);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.cor-env{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;padding-top:10px;border-top:1px solid rgba(168,133,51,.4)}
+.cor-env textarea{resize:vertical;min-height:52px}
+.cor-env .mbn-msg{grid-column:1/-1;margin:0}
+.cor-env .mbn-msg:empty{display:none}
+.cor-nf{display:grid;gap:10px;align-content:start;grid-row:1/-1}
+.cor-nf fieldset{border:1px solid rgba(168,133,51,.4);padding:10px 12px;margin:0;display:grid;gap:6px;max-height:260px;overflow:auto}
+.cor-nf legend{font:400 14px/1 Staatliches,Impact,sans-serif;letter-spacing:.12em;color:var(--or-t);padding:0 6px}
+.cor-ck{display:flex;gap:8px;align-items:center;font:400 15px/1.3 Georgia,Gelasio,serif!important}
+.cor-nf .btn{justify-self:start}
+.cor-ret{display:none}
+@media(max-width:900px){.cor-g{grid-template-columns:1fr}.cor-l{padding-right:0;border-right:0;border-bottom:1px solid rgba(168,133,51,.4);padding-bottom:14px}.cor-f{min-height:0}.cor-g.ouvert .cor-l{display:none}.cor-g.ouvert .cor-ret{display:inline-flex}}
+</style>
+</div></div>
  <div class="cadre moi-b"><h3>Mes Institutions</h3><ul class="moi-inst" id="moi-inst"></ul></div>
  <div class="cadre moi-b"><h3>Mes Demandes</h3><ul class="moi-dem" id="moi-dem"></ul></div>
  <div class="cadre moi-b"><h3>Mes Formulaires</h3><ul class="moi-f"><li><a href="#demande/fonction">Formulaire de Fonction</a></li><li><a href="#demande/documents">Demande d'envoi de Documents</a></li><li><a href="/morale/">Formulaire de Morale</a></li></ul></div>
@@ -3058,6 +3216,8 @@ footer::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img
 
 <script>
 {
+try{const c=new URLSearchParams(location.search).get("invite");if(c&&/^[A-Za-z2-9]{8}$/.test(c))localStorage.setItem("pgr_invite",c.toUpperCase())}catch(e){}
+window.PGR_INVITE=()=>{try{const c=localStorage.getItem("pgr_invite");return c&&/^[A-Z2-9]{8}$/.test(c)?c:null}catch(e){return null}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const NC="Non-communiqué";
 const SY={chef:'<span class="sym s1">✯</span>',prov:'<span class="sym s0">✵</span>',cite:'<span class="sym s2">✧</span>'};
@@ -3705,7 +3865,7 @@ const PGRA=(()=>{
   const garde=v=>{S=v;try{v?localStorage.setItem(CLE,JSON.stringify(v)):localStorage.removeItem(CLE)}catch(e){}};
   async function api(ch,o,t){o=o||{};const h=Object.assign({apikey:K,"Content-Type":"application/json"},o.h||{});if(t)h.Authorization="Bearer "+t;
     const r=await fetch(B+ch,{method:o.m||"GET",headers:h,body:o.b?JSON.stringify(o.b):undefined});const x=await r.text();let j=null;try{j=x?JSON.parse(x):null}catch(e){}
-    if(!r.ok){const er=new Error("pgr");er.code=(j&&(j.error_code||j.erreur||j.error))||String(r.status);throw er}return j}
+    if(!r.ok){const er=new Error("pgr");er.code=(j&&(j.error_code||j.erreur||j.error))||String(r.status);er.msg=j&&j.code==="P0001"&&j.message?j.message:null;throw er}return j}
   const sess=(j,mail,nom)=>({at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-60)*1000,mail:mail,nom:nom||""});
   const charge=t=>{try{const p=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");const b=atob(p+"=".repeat((4-p.length%4)%4));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}catch(e){return{}}};
   const aal=t=>charge(t).aal;
@@ -4149,7 +4309,7 @@ var MOI=(()=>{
   async function rend(seul){const z=$("moi");if(!z)return;z.hidden=!PERMIS;if(!PERMIS){QUI=null;return}const n=++tour;
     const L=PERMIS.filter(e=>NOMS_E[e]);
     $("moi-inst").innerHTML=L.length?L.map(e=>`<li><a class="btn" href="#espace-${e}">${esc(NOMS_E[e])}</a></li>`).join(""):(PGRA.niveau()!=="aal2"?`<li class="vide">Vos institutions s'afficheront dès votre code d'accès personnel saisi.</li>`:`<li class="vide">Vous ne siégez encore au sein d'aucune institution.</li>`);
-    maBn(n);
+    maBn(n);if(typeof MEM!=="undefined")MEM.rend();
     let D=[];try{D=await PGRA.rest("/rest/v1/depots?select=id,formulaire,recu_le,statut&membre=eq."+PGRA.uid()+"&order=recu_le.desc&limit=30")||[]}catch(e){D=[]}
     if(n!==tour)return;
     $("moi-dem").innerHTML=D.length?D.map(d=>`<li><span>${esc(FORMN[d.formulaire]||d.formulaire)}</span><time>${new Date(d.recu_le).toLocaleDateString("fr-FR")}</time><b class="st-${esc(d.statut)}">${esc(STN[d.statut]||d.statut)}</b></li>`).join(""):`<li class="vide">Aucune demande pour le moment.</li>`;
@@ -4191,6 +4351,207 @@ var MOI=(()=>{
         f.innerHTML=`<p class="dem-ok">Votre demande a bien été transmise.</p><p>Vous pouvez en suivre la suite dans votre Espace membre.</p><a class="btn" href="/membre/">Mon Espace</a>`;rend(true)}
       catch(e){b.disabled=false;m.textContent="L'envoi n'a pas abouti. Merci de réessayer."}}}
   return {publique,rend,institution,demande,maBanniere:()=>MONBN};
+})();
+
+/* ---------- Mon Espace : invitation, rattachement, vie du territoire, échelon, correspondance ---------- */
+var MEM=(()=>{
+  const R=(f,b)=>PGRA.rest("/rest/v1/rpc/"+f,{m:"POST",b:b||{}});
+  const SITE="https://parti-glorieux-rochereriste.fr",INV_K="pgr_invite";
+  const RANG={province:3,terre:2,citee:1},NIVN={province:"Province",terre:"Terre",citee:"Citée"},TITN={province:"Vergobretus",terre:"Bretus",citee:"Accordeur"};
+  const ORDRE=["province","terre","citee"],PVL=["franc","gauloise","transalpine","corse","aquitaine","bretonne"];
+  const nomPr=(n,p)=>[n,p].filter(Boolean).join(" ")||"Partisan";
+  const jour=d=>{if(!d)return"";const x=new Date(String(d).length===10?d+"T12:00:00":d);return x.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})};
+  const heure=d=>{const x=new Date(d),a=new Date(),h=x.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});return x.toDateString()===a.toDateString()?h:x.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" · "+h};
+  const msgErr=e=>(e&&e.msg)||(e&&e.code==="connexion_requise"?"Votre connexion a expiré : reconnectez-vous.":"L'opération n'a pas abouti. Merci de réessayer.");
+  const invLu=()=>{try{const c=localStorage.getItem(INV_K);return c&&/^[A-Z2-9]{8}$/.test(c)?c:null}catch(e){return null}};
+  const BLOCS=["moi-inv","moi-rat","moi-fil","moi-ech","moi-cor"];
+  let P=null,TIT=[],LX=null,FIL=[],MESTIT=[],MESACT=[],RECUS=[],tour=0;
+
+  /* Province, Terre et Citée d'une commune (mêmes listes que la Carte Partisane) */
+  function lieux(o){const pid=o&&o.p>=0?PVL[o.p]:null;if(!pid)return null;
+    const L=pid==="gauloise"?CI:pid==="franc"?CIF:pid==="transalpine"?CITA:pid==="bretonne"?CIBR:null,
+      TL=pid==="gauloise"?T:pid==="franc"?TF:pid==="transalpine"?TTA:pid==="bretonne"?TBR:null;
+    const C=L?L.find(c=>c.i===o.c):null,TT=C&&TL?TL.find(t=>t.id===C.t):null,pv=PROV.find(v=>v.id===pid);
+    return{province:pid,terre:C?C.t:null,citee:C?C.f:null,noms:{province:pv?pv.nom:"Province",terre:TT?TT.titre:null,citee:C?"Citée "+(pid==="gauloise"?C.n:avec(C.n)):null}}}
+  const titreDe=(k,t)=>(t&&t.titre)||(TITN[k]+" de la "+((LX&&LX.noms[k])||NIVN[k]));
+
+  async function rend(){const n=++tour;
+    if(!PERMIS){P=null;BLOCS.forEach(i=>$(i).hidden=true);return}
+    try{P=await R("mon_profil")}catch(e){P=null}
+    if(n!==tour)return;
+    if(!P){BLOCS.forEach(i=>$(i).hidden=true);return}
+    const ic=invLu();if(ic){if(!P.invite_par&&ic!==P.code){try{await R("profil_invite_par",{p_code:ic})}catch(e){}}try{localStorage.removeItem(INV_K)}catch(e){}}
+    rendInv();await chargeTit();if(n!==tour)return;
+    rendRat();chargeFil();chargeEch();chargeCor()}
+  async function chargeTit(){try{TIT=await R("mes_titulaires")||[]}catch(e){TIT=[]}}
+
+  /* ----- lien d'invitation ----- */
+  const lienInv=()=>SITE+"/recrutement/?invite="+P.code;
+  function rendInv(){$("moi-inv").hidden=false;$("inv-l").textContent=lienInv();$("inv-msg").textContent="";
+    R("mes_invitations").then(r=>{const x=(r&&r[0])||{},a=+x.adhesions||0,c=+x.comptes||0;
+      $("inv-n").textContent=(a||c)?`${a} Formulaire${a>1?"s":""} de Sélection déposé${a>1?"s":""} grâce à votre lien · ${c} compte${c>1?"s":""} PGR ouvert${c>1?"s":""} par votre lien`:"Votre lien personnel : ceux qui rejoignent le Parti par ce lien vous sont rattachés."}).catch(()=>{})}
+  const copie=async(txt,el,msg)=>{try{await navigator.clipboard.writeText(txt);msg.textContent="Lien copié."}catch(e){try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Le lien est sélectionné : copiez-le."}catch(_){msg.textContent=txt}}};
+  $("inv-cop").addEventListener("click",()=>{if(P)copie(lienInv(),$("inv-l"),$("inv-msg"))});
+  $("inv-part").addEventListener("click",async()=>{if(!P)return;const u=lienInv();
+    if(navigator.share){try{await navigator.share({title:"Parti Glorieux Rocherériste",url:u});return}catch(e){if(e&&e.name==="AbortError")return}}
+    copie(u,$("inv-l"),$("inv-msg"))});
+
+  /* ----- rattachement ----- */
+  function survol(tr){const g=tr.querySelector(".cm-grille");if(!g)return;const pose=l=>{if(l)g.dataset.l=l;else delete g.dataset.l};
+    g.addEventListener("pointerover",e=>{if(e.pointerType==="touch"||TACTILE)return;const p=e.target.closest(".cm-p[data-l]");pose(p?p.dataset.l:null)});
+    g.addEventListener("pointerleave",()=>pose(null));
+    g.addEventListener("click",e=>{const p=e.target.closest(".cm-p[data-l]");if(p&&TACTILE)pose(g.dataset.l===p.dataset.l?null:p.dataset.l)})}
+  function rendRat(choix){$("moi-rat").hidden=false;const o=P&&P.commune_info&&P.commune_info.n?P.commune_info:null;LX=o?lieux(o):null;
+    $("rat-com").innerHTML=o?`<b>${esc(P.commune||o.n)}</b>${o.cp?" · "+esc(o.cp):""}${o.d?" · Département "+esc(o.d):""}`:"Indiquez votre commune : vous verrez votre Province, votre Terre et votre Citée.";
+    const bc=$("rat-chg");bc.hidden=!o;bc.textContent=choix?"Annuler":"Changer de commune";bc.dataset.c=choix?"1":"";$("rat-choix").hidden=!!o&&!choix;
+    const tr=$("rat-terr");tr.classList.remove("vu");
+    if(o&&!choix){let h="";try{h=PGRC.panneaux(o)}catch(e){h=""}tr.innerHTML=h?`<div class="cm-grille">${h}</div>`:`<p class="note">Cette commune ne figure pas sur la Carte Partisane.</p>`;requestAnimationFrame(()=>requestAnimationFrame(()=>tr.classList.add("vu")));survol(tr)}
+    else tr.innerHTML="";
+    rendTit(choix)}
+  function rendTit(choix){const u=$("rat-tit");if(!LX||choix){u.innerHTML="";return}
+    u.innerHTML=ORDRE.filter(k=>LX[k]).map(k=>{const t=TIT.find(x=>x.niveau===k)||{};
+      const qui=t.moi?`<span class="rat-qui">Vous-même</span>`:t.compte?`<span class="rat-qui">${esc(nomPr(t.nom,t.prenom))}</span>`:`<i class="rat-vac">Échelon à pourvoir</i>`;
+      const ecr=t.compte&&!t.moi?`<button type="button" class="btn mini" data-ecr="${k}">Transmettre un message</button>
+        <form class="rat-f" data-f="${k}" hidden><label>Objet<input name="o" maxlength="200" required></label><label>Message<textarea name="c" rows="4" maxlength="5000" required></textarea></label><p class="note">Le message lui est transmis : il n'ouvre pas d'échange.</p><div class="rat-fa"><button class="btn p mini" type="submit">Transmettre</button><button class="btn mini" type="button" data-ann>Annuler</button></div><p class="mbn-msg" role="status"></p></form>`:"";
+      return`<li class="rat-t" data-n="${k}"><span class="rat-niv">${esc(titreDe(k,t))}</span>${qui}${ecr}</li>`}).join("")}
+  $("rat-tit").addEventListener("click",e=>{const b=e.target.closest("[data-ecr]");if(b){const f=$("rat-tit").querySelector(`form[data-f="${b.dataset.ecr}"]`);f.hidden=false;b.hidden=true;f.o.focus();return}
+    const a=e.target.closest("[data-ann]");if(a){const f=a.closest("form");f.hidden=true;f.reset();f.querySelector(".mbn-msg").textContent="";f.parentElement.querySelector("[data-ecr]").hidden=false}});
+  $("rat-tit").addEventListener("submit",async e=>{const f=e.target.closest(".rat-f");if(!f)return;e.preventDefault();const m=f.querySelector(".mbn-msg"),b=f.querySelector("button[type=submit]");
+    const o=f.o.value.trim(),c=f.c.value.trim();if(!o||!c){m.textContent="Merci d'indiquer l'objet et le message.";return}
+    b.disabled=true;m.textContent="Transmission…";
+    try{await R("ecrire_titulaire",{p_niveau:f.dataset.f,p_objet:o,p_contenu:c});f.reset();m.textContent="Votre message a été transmis."}catch(er){m.textContent=msgErr(er)}b.disabled=false});
+  $("rat-chg").addEventListener("click",e=>{if(e.currentTarget.dataset.c==="1"){LS=[];desS();rendRat();return}rendRat(true);$("rat-q").value="";$("rat-msg").textContent="";$("rat-q").focus()});
+  /* choix de la commune */
+  const q=$("rat-q"),sg=$("rat-sug");let LS=[],sel=-1;
+  const desS=()=>{sg.innerHTML=LS.map((o,j)=>`<li role="option" data-i="${j}"${j===sel?' class="on" aria-selected="true"':""}>${esc(o.n)}<span>${esc(o.cp)} · ${esc(o.d)}</span></li>`).join("");q.setAttribute("aria-expanded",String(!!LS.length))};
+  async function cherche(){if(!PGRC.D){try{await PGRC.prend()}catch(e){}}const D=PGRC.D;if(!D){$("rat-msg").textContent="La liste des communes n'a pas pu être chargée.";return}
+    const v=PGRC.nrm(q.value);sel=-1;if(v.length<2){LS=[];desS();return}
+    let r;if(/^[0-9 ]+$/.test(v))r=PGRC.parCP(v.replace(/ /g,""));
+    else{const a=[],b=[];for(const o of D){if(o.k.startsWith(v))a.push(o);else if(o.k.includes(" "+v)||o.k.includes(v))b.push(o)}a.sort((m,n)=>m.k.length-n.k.length||m.k.localeCompare(n.k));r=a.concat(b)}
+    LS=r.slice(0,8);desS()}
+  async function choisit(o){if(!o)return;LS=[];desS();q.value=o.n;const m=$("rat-msg"),lx=lieux(o);
+    if(!lx){m.textContent="Cette commune ne figure pas sur la Carte Partisane.";return}
+    m.textContent="Enregistrement…";
+    try{P=await R("profil_regle",{p_commune:o.n,p_info:{n:o.n,cp:o.cp,d:o.d,p:o.p,c:o.c,x:o.x,y:o.y,X:o.X,Y:o.Y},p_province:lx.province,p_terre:lx.terre,p_citee:lx.citee,p_fiche_publique:null});
+      m.textContent="";await chargeTit();rendRat();chargeFil();chargeEch()}catch(e){m.textContent=msgErr(e)}}
+  q.addEventListener("focus",()=>{if(!PGRC.D)PGRC.prend()});
+  q.addEventListener("input",cherche);
+  q.addEventListener("keydown",e=>{if(!LS.length)return;if(e.key==="ArrowDown"){sel=(sel+1)%LS.length;desS();e.preventDefault()}else if(e.key==="ArrowUp"){sel=(sel-1+LS.length)%LS.length;desS();e.preventDefault()}else if(e.key==="Enter"){choisit(LS[sel<0?0:sel]);e.preventDefault()}else if(e.key==="Escape"){LS=[];desS()}});
+  sg.addEventListener("pointerdown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();choisit(LS[+li.dataset.i])}});
+  document.addEventListener("click",e=>{if(!e.target.closest(".rat-rech")&&LS.length){LS=[];desS()}});
+
+  /* ----- vie du territoire ----- */
+  async function chargeFil(){const z=$("moi-fil");if(!LX){z.hidden=true;FIL=[];return}z.hidden=false;
+    try{FIL=await R("fil_territoire")||[]}catch(e){FIL=[]}rendFil();rendEch()}
+  function rendFil(){const auj=new Date().toISOString().slice(0,10);
+    const li=a=>`<li class="fil-i" id="fil-${a.id}">${a.le?`<time>${esc(jour(a.le))}</time>`:""}<b>${esc(a.titre)}</b>${a.contenu?`<p>${esc(a.contenu)}</p>`:""}${a.suit&&a.suit_titre?`<button type="button" class="fil-suit" data-s="${a.suit}">Suite de « ${esc(a.suit_titre)} »</button>`:""}</li>`;
+    const col=(t,L,v)=>`<div class="fil-col"><h4>${t}</h4>${L.length?`<ul>${L.map(li).join("")}</ul>`:`<p class="fil-rien">${v}</p>`}</div>`;
+    $("fil-c").innerHTML=ORDRE.filter(k=>LX&&LX[k]).map(k=>{const t=TIT.find(x=>x.niveau===k)||{},I=FIL.filter(a=>a.niveau===k);
+      const D=I.filter(a=>a.genre==="demande"),A=I.filter(a=>a.genre==="action"&&a.le&&a.le>=auj).sort((a,b)=>a.le<b.le?-1:1),Pa=I.filter(a=>a.genre==="action"&&!(a.le&&a.le>=auj));
+      const qui=t.compte?`${TITN[k]} : ${esc(t.moi?"vous-même":nomPr(t.nom,t.prenom))}`:`${TITN[k]} : échelon à pourvoir`;
+      return`<section class="fil-n" data-n="${k}"><div class="fil-h"><span class="fil-niv">${NIVN[k]}</span><b>${esc(LX.noms[k]||"")}</b><small>${qui}</small></div><div class="fil-cols">${col("Ce qui vous est demandé",D,"Aucune demande en cours.")}${col("Prochaines actions",A,"Aucune action annoncée.")}${col("Dernières actions",Pa.slice(0,6),"Aucune action passée.")}</div></section>`}).join("")}
+  $("fil-c").addEventListener("click",e=>{const b=e.target.closest(".fil-suit");if(!b)return;const x=document.getElementById("fil-"+b.dataset.s);if(!x)return;x.scrollIntoView({behavior:"smooth",block:"center"});x.classList.remove("eclat");void x.offsetWidth;x.classList.add("eclat")});
+
+  /* ----- espace de l'échelon (Vergobretus, Bretus, Accordeur) ----- */
+  async function chargeEch(){try{MESTIT=await PGRA.rest("/rest/v1/titulaires?select=niveau,lieu,titre&membre=eq."+PGRA.uid())||[]}catch(e){MESTIT=[]}
+    const z=$("moi-ech");z.hidden=!MESTIT.length;if(!MESTIT.length)return;
+    try{const[a,r]=await Promise.all([PGRA.rest("/rest/v1/actions_territoire?select=id,niveau,lieu,genre,titre,le,publie_le&publie_par=eq."+PGRA.uid()+"&retire_le=is.null&order=publie_le.desc&limit=100"),R("messages_recus_titulaire")]);MESACT=a||[];RECUS=r||[]}catch(e){}
+    rendEch()}
+  function rendEch(){if(!MESTIT.length)return;
+    $("ecl-c").innerHTML=MESTIT.map(t=>{const k=t.niveau,up=FIL.filter(a=>RANG[a.niveau]>RANG[k]),mine=MESACT.filter(a=>a.niveau===k&&a.lieu===t.lieu),recus=RECUS.filter(m=>m.niveau===k&&m.lieu===t.lieu);
+      const nom=t.titre||(TITN[k]+(LX&&LX[k]===t.lieu?" de la "+LX.noms[k]:""));
+      return`<div class="ecl-b"><h4>${esc(nom)}</h4>
+        <form class="ecl-f" data-n="${k}" data-l="${esc(t.lieu)}"><div class="ecl-g"><label>Nature<select name="g"><option value="demande">Demande aux membres actifs</option><option value="action">Action</option></select></label><label>Date<input type="date" name="d"></label></div>
+          <label>Titre<input name="t" maxlength="200" required></label><label>Précisions<textarea name="c" rows="3" maxlength="8000"></textarea></label>
+          ${up.length?`<label>Suite de la directive<select name="s"><option value="">Aucune</option>${up.map(a=>`<option value="${a.id}">${esc(NIVN[a.niveau])} · ${esc(a.titre)}</option>`).join("")}</select></label>`:""}
+          <button class="btn p mini" type="submit">Publier</button><p class="mbn-msg" role="status"></p></form>
+        <div class="ecl-l"><div><h4>Mes publications</h4>${mine.length?`<ul>${mine.map(a=>`<li class="ecl-p"><span>${esc(a.titre)}</span><small>${a.genre==="demande"?"Demande":"Action"}${a.le?" · "+esc(jour(a.le)):""}</small><button type="button" class="ecl-x" data-ret="${a.id}">Retirer</button></li>`).join("")}</ul>`:`<p class="fil-rien">Rien de publié pour le moment.</p>`}</div>
+          <div class="ecl-r"><h4>Messages reçus</h4>${recus.length?`<ul>${recus.map(m=>`<li><details data-id="${m.id}"${m.lu_le?"":' class="nl"'}><summary><b>${esc(m.objet)}</b><small>${esc(nomPr(m.nom,m.prenom))}${m.commune?" · "+esc(m.commune):""}</small><time>${esc(heure(m.cree_le))}</time></summary><p>${esc(m.contenu)}</p></details></li>`).join("")}</ul>`:`<p class="fil-rien">Aucun message reçu.</p>`}</div></div></div>`}).join("")}
+  $("ecl-c").addEventListener("submit",async e=>{const f=e.target.closest(".ecl-f");if(!f)return;e.preventDefault();const m=f.querySelector(".mbn-msg"),b=f.querySelector("button[type=submit]");
+    const t=f.t.value.trim();if(!t){m.textContent="Merci d'indiquer un titre.";return}
+    b.disabled=true;m.textContent="Publication…";
+    try{await R("publier_action",{p_niveau:f.dataset.n,p_lieu:f.dataset.l,p_genre:f.g.value,p_titre:t,p_contenu:f.c.value.trim()||null,p_le:f.d.value||null,p_suit:f.s&&f.s.value?f.s.value:null});
+      m.textContent="";await chargeEch();await chargeFil()}catch(er){m.textContent=msgErr(er);b.disabled=false}});
+  $("ecl-c").addEventListener("click",async e=>{const b=e.target.closest("[data-ret]");if(!b)return;
+    if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmer";return}
+    b.disabled=true;try{await R("retirer_action",{p_id:b.dataset.ret});await chargeEch();await chargeFil()}catch(er){b.disabled=false;b.textContent="Réessayer"}});
+  $("ecl-c").addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches("details.nl")||!d.open)return;d.classList.remove("nl");const x=RECUS.find(m=>m.id===d.dataset.id);if(x)x.lu_le=new Date().toISOString();R("message_titulaire_lu",{p_id:d.dataset.id}).catch(()=>{})},true);
+
+  /* ----- Ma Correspondance ----- */
+  const COR={gens:[],convs:[],cur:null,resp:null,charge:false};
+  async function chargeCor(){$("moi-cor").hidden=false;$("cor-code").textContent=P.code;
+    await listeCor();chargeResp();if(COR.cur)chargeMsgs(false)}
+  async function listeCor(){try{const[g,c]=await Promise.all([R("mes_correspondants"),R("mes_conversations")]);COR.gens=g||[];COR.convs=c||[]}catch(e){}rendListe()}
+  async function chargeResp(){if(COR.resp)return;COR.resp=[];if(PGRA.niveau()!=="aal2")return;
+    try{const r=await PGRA.rest("/rest/v1/acces_espaces?select=espace&responsable=is.true&membre=eq."+PGRA.uid())||[];COR.resp=r.map(x=>x.espace).filter(e=>NOMS_E[e])}catch(e){}
+    $("cor-ntrav").hidden=!COR.resp.length}
+  const privee=id=>COR.convs.find(c=>c.genre==="prive"&&c.membres&&c.membres[0]&&c.membres[0].id===id);
+  function rendListe(){const G=COR.gens,rec=G.filter(g=>g.sens==="recue"),env=G.filter(g=>g.sens==="envoyee"),acc=G.filter(g=>g.statut==="accepte"),grp=COR.convs.filter(c=>c.genre!=="prive");
+    const nl=c=>c&&+c.non_lus?`<span class="cor-nl">${+c.non_lus}</span>`:"";
+    let h="";
+    if(rec.length)h+=rec.map(g=>`<div class="cor-dem"><span><b>${esc(nomPr(g.nom,g.prenom))}</b> souhaite correspondre avec vous.</span><div><button type="button" class="btn p mini" data-acc="${g.autre}">Accepter</button><button type="button" class="btn mini" data-ref="${g.autre}">Refuser</button></div></div>`).join("");
+    if(env.length)h+=`<p class="cor-att">En attente de réponse : ${env.map(g=>esc(nomPr(g.nom,g.prenom))).join(", ")}</p>`;
+    h+=`<div><h4>Correspondants</h4>${acc.length?`<ul>${acc.map(g=>{const c=privee(g.autre);return`<li><button type="button" class="cor-it${c&&c.id===COR.cur?" on":""}" data-p="${g.autre}"><span>${esc(nomPr(g.nom,g.prenom))}</span>${c&&c.dernier?`<small>${esc(c.dernier.slice(0,60))}</small>`:""}${nl(c)}</button></li>`}).join("")}</ul>`:`<p class="cor-att">Donnez votre code à un Partisan, ou saisissez le sien ci-dessus.</p>`}</div>`;
+    h+=`<div><h4>Cercles et groupes de travail</h4>${grp.length?`<ul>${grp.map(c=>`<li><button type="button" class="cor-it${c.id===COR.cur?" on":""}" data-c="${c.id}"><span>${esc(c.titre||"")}</span><small>${c.genre==="travail"?"Groupe de travail · "+esc(NOMS_E[c.espace]||""):"Cercle · "+(c.membres||[]).length+" membre"+((c.membres||[]).length>1?"s":"")}</small>${nl(c)}</button></li>`).join("")}</ul>`:`<p class="cor-att">Aucun pour le moment.</p>`}</div>`;
+    $("cor-liste").innerHTML=h}
+  const pane=$("cor-f"),grille=pane.parentElement;
+  const vide=()=>{COR.cur=null;grille.classList.remove("ouvert");pane.innerHTML=`<p class="cor-vide">Choisissez un correspondant, un cercle ou un groupe de travail.</p>`;rendListe()};
+  $("cor-liste").addEventListener("click",async e=>{const a=e.target.closest("[data-acc],[data-ref]");
+    if(a){a.disabled=true;try{await R("correspondant_repond",{p_de:a.dataset.acc||a.dataset.ref,p_accepte:!!a.dataset.acc})}catch(er){}await listeCor();return}
+    const p=e.target.closest("[data-p]");if(p){const c=privee(p.dataset.p);if(c){ouvre(c.id);return}
+      try{const id=await R("conversation_ouvre",{p_genre:"prive",p_titre:null,p_espace:null,p_membres:[p.dataset.p]});await listeCor();ouvre(id)}catch(er){$("cor-msg").textContent=msgErr(er)}return}
+    const c=e.target.closest("[data-c]");if(c)ouvre(c.dataset.c)});
+  $("cor-aj").addEventListener("submit",async e=>{e.preventDefault();const m=$("cor-msg"),v=$("cor-c").value.trim().toUpperCase();if(!/^[A-Z2-9]{8}$/.test(v)){m.textContent="Un code compte huit caractères.";return}
+    m.textContent="Envoi…";try{const r=await R("correspondant_ajoute",{p_code:v});$("cor-c").value="";m.textContent=r==="accepte"?"Vous êtes désormais correspondants.":"Demande envoyée : elle attend son accord.";await listeCor()}catch(er){m.textContent=msgErr(er)}});
+  function ouvre(id){COR.cur=id;grille.classList.add("ouvert");chargeMsgs(true);rendListe()}
+  function entete(c){if(!c)return"";const prive=c.genre==="prive",autres=(c.membres||[]).map(x=>nomPr(x.nom,x.prenom));
+    const titre=prive?(autres[0]||"Correspondant"):c.titre;
+    const sous=prive?"Échange privé":(c.genre==="travail"?"Groupe de travail · "+(NOMS_E[c.espace]||""):"Cercle")+" · "+autres.length+" autre"+(autres.length>1?"s":"")+" membre"+(autres.length>1?"s":"")+(autres.length?" : "+autres.join(", "):"");
+    const act=prive?`<button type="button" class="cor-x" data-quit-p="${c.membres&&c.membres[0]?c.membres[0].id:""}">Ne plus correspondre</button>`:(c.createur?`<button type="button" class="cor-x" data-ajm>Ajouter des membres</button>`:`<button type="button" class="cor-x" data-quit>Quitter</button>`);
+    return`<div class="cor-fh"><div><button type="button" class="btn mini cor-ret" data-retour>Retour</button><b>${esc(titre||"")}</b><small>${esc(sous)}</small></div><div class="cor-fa">${act}</div></div>`}
+  async function chargeMsgs(neuf){const id=COR.cur;if(!id)return;let M;
+    try{M=await R("conversation_messages",{p_conv:id,p_avant:null,p_nb:100})||[]}catch(e){if(neuf)pane.innerHTML=`<p class="cor-vide">${esc(msgErr(e))}</p>`;return}
+    if(id!==COR.cur)return;let c=COR.convs.find(x=>x.id===id);if(!c){await listeCor();c=COR.convs.find(x=>x.id===id)}
+    const L=M.slice().reverse(),ol=pane.querySelector(".cor-msgs"),bas=!ol||ol.scrollHeight-ol.scrollTop-ol.clientHeight<40;
+    const li=m=>`<li class="cor-m${m.moi?" mien":""}"><div class="cor-b">${m.moi?"":`<b>${esc(nomPr(m.nom,m.prenom))}</b>`}<p>${m.retire?"<i>Message retiré</i>":esc(m.contenu||"")}</p><div class="cor-pied"><time>${esc(heure(m.cree_le))}</time>${m.retire?"":m.moi?`<button type="button" class="cor-x" data-rm="${m.id}">Retirer</button>`:`<button type="button" class="cor-x" data-sig="${m.id}">Signaler</button>`}</div></div></li>`;
+    const msgs=L.length?L.map(li).join(""):`<li class="cor-att">Aucun message pour le moment.</li>`;
+    if(neuf||!ol){const brouillon=pane.querySelector(".cor-env textarea");pane.innerHTML=entete(c)+`<ol class="cor-msgs">${msgs}</ol><form class="cor-env"><textarea name="t" rows="2" maxlength="4000" placeholder="Votre message…" required></textarea><button class="btn p mini" type="submit">Envoyer</button><p class="mbn-msg" role="status"></p></form>`;
+      if(brouillon&&!neuf)pane.querySelector(".cor-env textarea").value=brouillon.value}
+    else ol.innerHTML=msgs;
+    const o2=pane.querySelector(".cor-msgs");if(neuf||bas)o2.scrollTop=o2.scrollHeight;
+    if(c&&+c.non_lus){c.non_lus=0;rendListe()}}
+  pane.addEventListener("submit",async e=>{const f=e.target.closest(".cor-env, .cor-nf");if(!f)return;e.preventDefault();
+    if(f.classList.contains("cor-env")){const t=f.t.value.trim(),b=f.querySelector("button[type=submit]"),m=f.querySelector(".mbn-msg");if(!t)return;b.disabled=true;
+      try{await R("message_envoie",{p_conv:COR.cur,p_contenu:t});f.t.value="";m.textContent="";await chargeMsgs(false);listeCor()}catch(er){m.textContent=msgErr(er)}b.disabled=false;return}
+    const m=f.querySelector(".mbn-msg"),ids=[...f.querySelectorAll("input[type=checkbox]:checked")].map(x=>x.value),b=f.querySelector("button[type=submit]");
+    if(f.dataset.ajout){if(!ids.length){m.textContent="Cochez au moins un membre.";return}b.disabled=true;try{await R("conversation_ajoute",{p_conv:COR.cur,p_membres:ids});await listeCor();ouvre(COR.cur)}catch(er){m.textContent=msgErr(er);b.disabled=false}return}
+    const titre=f.t.value.trim();if(!titre){m.textContent="Merci de donner un nom.";return}if(!ids.length){m.textContent="Cochez au moins un membre.";return}
+    b.disabled=true;m.textContent="Création…";
+    try{const id=await R("conversation_ouvre",{p_genre:f.dataset.g,p_titre:titre,p_espace:f.dataset.g==="travail"?f.e.value:null,p_membres:ids});await listeCor();ouvre(id)}catch(er){m.textContent=msgErr(er);b.disabled=false}});
+  pane.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&e.target.matches(".cor-env textarea")){e.preventDefault();e.target.form.requestSubmit()}});
+  pane.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.hasAttribute("data-retour")){vide();return}
+    if(b.dataset.rm||b.dataset.sig){if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent=b.dataset.rm?"Confirmer le retrait":"Confirmer le signalement";return}
+      b.disabled=true;try{if(b.dataset.rm){await R("message_retire",{p_id:b.dataset.rm});chargeMsgs(false)}else{await R("message_signale",{p_message:b.dataset.sig,p_motif:null});b.textContent="Signalé"}}catch(er){b.textContent="Réessayer";b.disabled=false}return}
+    if(b.hasAttribute("data-quit")||b.dataset.quitP!==undefined){if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmer";return}
+      b.disabled=true;try{if(b.dataset.quitP!==undefined)await R("correspondant_retire",{p_autre:b.dataset.quitP});else await R("conversation_retire_membre",{p_conv:COR.cur,p_membre:PGRA.uid()});vide();await listeCor()}catch(er){b.disabled=false;b.textContent="Réessayer"}return}
+    if(b.hasAttribute("data-ajm")){const c=COR.convs.find(x=>x.id===COR.cur);if(!c)return;const deja=new Set((c.membres||[]).map(x=>x.id));let L=[];
+      if(c.genre==="cercle")L=COR.gens.filter(g=>g.statut==="accepte"&&!deja.has(g.autre)).map(g=>({id:g.autre,n:nomPr(g.nom,g.prenom)}));
+      else{try{L=(await R("membres_pour_groupe",{e:c.espace})||[]).filter(x=>!deja.has(x.membre)).map(x=>({id:x.membre,n:nomPr(x.nom,x.prenom)+(x.fonction?" · "+x.fonction:"")}))}catch(er){L=[]}}
+      pane.innerHTML=`<form class="cor-nf" data-ajout="1"><h4>Ajouter des membres · ${esc(c.titre||"")}</h4>${L.length?`<fieldset><legend>Membres</legend>${L.map(x=>`<label class="cor-ck"><input type="checkbox" value="${x.id}"> ${esc(x.n)}</label>`).join("")}</fieldset><button class="btn p mini" type="submit">Ajouter</button>`:`<p class="cor-att">Personne d'autre à ajouter.</p>`}<button type="button" class="btn mini" data-retour-c>Annuler</button><p class="mbn-msg" role="status"></p></form>`;return}
+    if(b.hasAttribute("data-retour-c")){if(COR.cur)ouvre(COR.cur);else vide()}});
+  pane.addEventListener("change",async e=>{const s=e.target.closest(".cor-nf select[name=e]");if(!s)return;const fs=pane.querySelector(".cor-nf fieldset");fs.innerHTML=`<legend>Membres de l'institution</legend><p class="cor-att">Chargement…</p>`;
+    let L=[];try{L=await R("membres_pour_groupe",{e:s.value})||[]}catch(er){L=[]}
+    fs.innerHTML=`<legend>Membres de l'institution</legend>`+(L.length?L.map(x=>`<label class="cor-ck"><input type="checkbox" value="${x.membre}"> ${esc(nomPr(x.nom,x.prenom))}${x.fonction?" · "+esc(x.fonction):""}</label>`).join(""):`<p class="cor-att">Aucun autre membre dans cette institution.</p>`)});
+  $("cor-ncercle").addEventListener("click",()=>{COR.cur=null;rendListe();grille.classList.add("ouvert");const acc=COR.gens.filter(g=>g.statut==="accepte");
+    pane.innerHTML=`<form class="cor-nf" data-g="cercle"><h4>Nouveau cercle</h4><label>Nom du cercle<input name="t" maxlength="120" required></label>${acc.length?`<fieldset><legend>Correspondants</legend>${acc.map(g=>`<label class="cor-ck"><input type="checkbox" value="${g.autre}"> ${esc(nomPr(g.nom,g.prenom))}</label>`).join("")}</fieldset>`:`<p class="cor-att">Ajoutez d'abord des correspondants : un cercle réunit vos correspondants.</p>`}<div class="rat-fa"><button class="btn p mini" type="submit"${acc.length?"":" disabled"}>Créer le cercle</button><button type="button" class="btn mini" data-retour>Annuler</button></div><p class="mbn-msg" role="status"></p></form>`;pane.querySelector("[name=t]").focus()});
+  $("cor-ntrav").addEventListener("click",()=>{if(!COR.resp||!COR.resp.length)return;COR.cur=null;rendListe();grille.classList.add("ouvert");
+    pane.innerHTML=`<form class="cor-nf" data-g="travail"><h4>Nouveau groupe de travail</h4><label>Institution<select name="e">${COR.resp.map(e=>`<option value="${e}">${esc(NOMS_E[e])}</option>`).join("")}</select></label><label>Titre du groupe<input name="t" maxlength="120" required></label><fieldset><legend>Membres de l'institution</legend></fieldset><div class="rat-fa"><button class="btn p mini" type="submit">Créer le groupe</button><button type="button" class="btn mini" data-retour>Annuler</button></div><p class="mbn-msg" role="status"></p></form>`;
+    pane.querySelector("select[name=e]").dispatchEvent(new Event("change",{bubbles:true}))});
+  /* nouvelles du fil : toutes les 15 s quand la correspondance est à l'écran */
+  let tic=0;setInterval(()=>{if(!P||document.visibilityState!=="visible"||$("moi-cor").hidden||!$("moi-cor").offsetParent)return;tic++;if(COR.cur&&!pane.querySelector(".cor-nf"))chargeMsgs(false);if(tic%4===0)listeCor()},15000);
+
+  return{rend}
 })();
 
 /* ---------- Vie des institutions : demandes et rapports, séances rhétoriques, registre ---------- */
@@ -4746,7 +5107,7 @@ window.PUB=(function(){
   let sig=d.signature||null;
   if(sig&&/^data:image\//.test(sig)){const p=await piece(form,dep,"signature",0,blob(sig));P.push(p);sig="Signature dessinée : "+p.chemin}
   const R=Object.assign({},d);delete R.signature;delete R.commune_info;
-  const ligne={id:dep,formulaire:form,email:String(d.mail||"").trim(),nom:d.nom||null,prenom:d.prenom||null,
+  const ligne={id:dep,formulaire:form,invite:(form==="adhesion"&&window.PGR_INVITE&&window.PGR_INVITE())||undefined,email:String(d.mail||"").trim(),nom:d.nom||null,prenom:d.prenom||null,
    telephone:d.tel?((d.ind?d.ind+" ":"")+d.tel):null,commune:d.commune||null,commune_info:d.commune_info||null,reponses:R,signature:sig,pieces:P};
   const r=await fetch(B+"/rest/v1/depots",{method:"POST",headers:{apikey:K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(ligne)});
   if(!r.ok)throw new Error("depot "+r.status);return{id:dep}};
