@@ -1512,7 +1512,17 @@ nav .btn .ini{display:inline-grid;place-items:center;width:27px;height:27px;bord
 .inv-cop{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(217,184,102,.18);cursor:pointer;transition:background .2s}
 .inv-cop:hover{background:rgba(217,184,102,.38)}
 .inv-cop svg{width:18px;height:18px;fill:none;stroke:#f3dc95;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.inv-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.inv-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.inv-gr{min-height:54px;padding:0 26px;font-size:17px;gap:10px}
+.inv-gr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inv-gr.ok{background:linear-gradient(180deg,#fff3c8,#e9cd7e)}
+.inv-gr.ok svg{display:none}
+.inv-gr.ok span::before{content:"✓ "}
+.inv-sec{background:rgba(255,255,255,.08);color:#f3dc95;box-shadow:inset 0 0 0 1px rgba(217,184,102,.6)}
+.inv-sec:hover{background:rgba(255,255,255,.14)}
+.inv-l{width:100%;margin-top:10px;font:14px/1.3 ui-monospace,Menlo,Consolas,monospace;padding:10px 14px;border-radius:999px;border:1px solid rgba(217,184,102,.5);background:rgba(255,255,255,.08);color:#fff4d2}
+.inv-msg:empty{display:none}
+.inv-msg{margin:8px 0 0}
 .inv-msg{font:italic 14px/1.3 Georgia,Gelasio,serif;color:#f3dc95}
 .inv-chiffres{display:flex;gap:clamp(14px,2vw,26px)}
 .inv-chiffres div{display:grid;justify-items:center;gap:4px;min-width:96px;text-align:center}
@@ -1730,7 +1740,7 @@ nav .btn .ini{display:inline-grid;place-items:center;width:27px;height:27px;bord
   <div class="band" style="padding-top:12px"><div class="compte cadre" id="co-entree"><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR</span><b class="compte-nom">Mon Espace</b><span class="compte-esp">Connectez-vous pour retrouver votre espace personnel, vos demandes et les espaces des institutions au sein desquelles vous siégez.</span></div><div class="compte-act"><button type="button" class="btn p" id="co-ouvrir">Se connecter</button></div></div><div class="compte cadre" id="co-etat" hidden><img src="img/logo.png" alt=""><div class="compte-txt"><span class="compte-tit">Compte PGR · Connecté</span><b class="compte-nom" id="co-nom"></b><span class="compte-mail" id="co-qui"></span><span class="compte-esp" id="co-nb"></span></div><div class="compte-act"><button type="button" class="btn p" id="co-sceau" hidden>Entrer mon code</button><a class="btn p" href="#gestion" id="co-gestion" hidden>Gestion</a><button type="button" class="btn" id="co-sortir">Se déconnecter</button></div></div><div class="moi" id="moi" hidden>
  <div class="cadre moi-b moi-bn" id="moi-bn" hidden><div class="mbn"><button type="button" class="pp-v mbn-ecrin" id="moi-bn-v" aria-label="Voir ma Banniérette de près"><span class="mbn-faisceau" aria-hidden="true"></span><span class="mbn-scene"><img class="mbn-b" alt=""></span><span class="mbn-zoom">Voir de près</span><i class="mbn-c c1"></i><i class="mbn-c c2"></i><i class="mbn-c c3"></i><i class="mbn-c c4"></i></button><div class="mbn-txt"><h3 class="mbn-kick">Ma Banniérette</h3><div class="mbn-id" id="moi-bn-t"></div><div class="mbn-act"><button type="button" class="btn p" id="moi-bn-part">Partager ma Banniérette</button><span class="mbn-msg" id="moi-bn-msg" role="status"></span></div></div></div></div>
  <div class="mx mx-inv" id="moi-inv" hidden><div class="inv-tx"><span class="mx-k">Inviter au Parti</span><h3>Mon Lien d'invitation</h3><p>Les adhésions venues de votre lien sont comptées ici.</p></div>
-  <div class="inv-lien"><div class="inv-pil"><code id="inv-l"></code><button type="button" class="inv-cop" id="inv-cop" aria-label="Copier le lien"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div><div class="inv-act"><button type="button" class="mx-b or" id="inv-part">Partager mon lien</button><span class="inv-msg" id="inv-msg" role="status"></span></div></div>
+  <div class="inv-lien"><div class="inv-act"><button type="button" class="mx-b or inv-gr" id="inv-cop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span>Copier mon lien</span></button><button type="button" class="mx-b inv-gr inv-sec" id="inv-part"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Partager</span></button></div><input class="inv-l" id="inv-l" readonly tabindex="-1" aria-label="Mon lien d'invitation" hidden><p class="inv-msg" id="inv-msg" role="status"></p></div>
   <div class="inv-chiffres"><div><b id="inv-a">0</b><span>Formulaires de Sélection déposés</span></div><div><b id="inv-c">0</b><span>Comptes PGR ouverts</span></div></div></div>
  <div class="mz mz-rat" id="moi-rat" hidden><div class="mz-fond" aria-hidden="true"><i class="mz-faisceau"></i></div>
   <div class="rat-g"><div class="rat-scene" id="rat-carte"></div>
@@ -4503,9 +4513,12 @@ var MEM=(()=>{
   /* ----- lien d'invitation ----- */
   const lienInv=()=>SITE+"/recrutement/?invite="+P.code;
   const compte=(el,v)=>{const d=+el.textContent||0;if(d===v){el.textContent=v;return}const t0=performance.now();const pas=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(d+(v-d)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(pas)};requestAnimationFrame(pas)};
-  function rendInv(){montre("moi-inv");$("inv-l").textContent=lienInv();$("inv-msg").textContent="";
+  function rendInv(){montre("moi-inv");$("inv-l").value=lienInv();$("inv-l").hidden=true;$("inv-msg").textContent="";
     R("mes_invitations").then(r=>{const x=(r&&r[0])||{};compte($("inv-a"),+x.adhesions||0);compte($("inv-c"),+x.comptes||0)}).catch(()=>{})}
-  const copie=async(txt,el,msg)=>{try{await navigator.clipboard.writeText(txt);msg.textContent="Lien copié."}catch(e){try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Le lien est sélectionné : copiez-le."}catch(_){msg.textContent=txt}}setTimeout(()=>{if(msg.textContent==="Lien copié.")msg.textContent=""},2600)};
+  const copie=async(txt,el,msg)=>{const b=$("inv-cop"),lab=b.querySelector("span");
+    try{await navigator.clipboard.writeText(txt);b.classList.add("ok");lab.textContent="Lien copié";msg.textContent="";setTimeout(()=>{b.classList.remove("ok");lab.textContent="Copier mon lien"},2400)}
+    catch(e){el.hidden=false;el.value=txt;el.focus();el.select();let fait=false;try{fait=document.execCommand("copy")}catch(_){}
+      if(fait){el.hidden=true;b.classList.add("ok");lab.textContent="Lien copié";setTimeout(()=>{b.classList.remove("ok");lab.textContent="Copier mon lien"},2400)}else msg.textContent="Le lien est sélectionné : copiez-le."}};
   $("inv-cop").addEventListener("click",()=>{if(P)copie(lienInv(),$("inv-l"),$("inv-msg"))});
   $("inv-part").addEventListener("click",async()=>{if(!P)return;const u=lienInv();
     if(navigator.share){try{await navigator.share({title:"Parti Glorieux Rocherériste",url:u});return}catch(e){if(e&&e.name==="AbortError")return}}
