@@ -1483,6 +1483,13 @@ nav .btn .ini{display:inline-grid;place-items:center;width:27px;height:27px;bord
   <div class="cor-g"><aside class="cor-l"><form class="cor-aj" id="cor-aj" autocomplete="off"><label for="cor-c">Ajouter un correspondant</label><div class="cor-aj-l"><input id="cor-c" name="c" maxlength="8" placeholder="Son code" spellcheck="false"><button class="btn" type="submit">Ajouter</button></div><p class="mbn-msg" id="cor-msg" role="status"></p></form><div id="cor-liste"></div><div class="cor-new"><button type="button" class="btn" id="cor-ncercle">Nouveau cercle</button><button type="button" class="btn" id="cor-ntrav" hidden>Nouveau groupe de travail</button></div></aside>
   <section class="cor-f" id="cor-f"><p class="cor-vide">Choisissez un correspondant, un cercle ou un groupe de travail.</p></section>
 <style>
+
+.vie-pj{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.vie-pj li{display:inline-flex;align-items:baseline;gap:8px;padding:7px 12px;background:#fffdf8;border:1px solid rgba(168,133,51,.55)}
+.vie-pj-a{font:700 14.5px/1.3 Georgia,Gelasio,serif;color:var(--bleu);text-decoration:underline;text-underline-offset:3px}
+.vie-pj-a::before{content:"";display:inline-block;width:11px;height:14px;margin-right:7px;vertical-align:-1px;border:1.5px solid currentColor;border-radius:1px;clip-path:polygon(0 0,70% 0,100% 28%,100% 100%,0 100%)}
+.vie-pj small{font:12.5px/1 Georgia,Gelasio,serif;color:var(--doux)}
+.vie-pjf small{display:block;font:italic 13px/1.4 Georgia,Gelasio,serif;color:var(--doux);font-weight:400}
 /* Mon Espace : invitation, rattachement, vie du territoire, échelon, correspondance */
 .moi-inv,.moi-rat,.moi-fil,.moi-ech,.moi-cor{grid-column:1/-1}
 .moi-b [hidden]{display:none!important}
@@ -4557,6 +4564,10 @@ var MEM=(()=>{
 })();
 
 /* ---------- Vie des institutions : demandes et rapports, séances rhétoriques, registre ---------- */
+/* documents joints aux échanges : lien de téléchargement signé à la demande */
+(()=>{const signe=async a=>{if(a.dataset.u)return a.href;const U=await PGRA.signe("espaces",[a.dataset.c],900);const u=U&&U[0];if(u){a.href=u;a.dataset.u="1"}return u};
+  ["pointerenter","focusin","touchstart"].forEach(t=>document.addEventListener(t,e=>{const a=e.target&&e.target.closest&&e.target.closest(".vie-pj-a");if(a&&!a.dataset.u)signe(a).catch(()=>{})},{capture:true,passive:true}));
+  document.addEventListener("click",async e=>{const a=e.target.closest(".vie-pj-a");if(!a||a.dataset.u)return;e.preventDefault();try{const u=await signe(a);if(u&&!window.open(u,"_blank","noopener"))location.href=u}catch(er){a.title="Le document n'a pas pu être ouvert."}})})();
 var VIE=(()=>{
   const DGC="directeur-general-des-conseils",DSA="directrice-supreme-d-administration",CC="conseil-choisi",CS="conseil-supreme",CRII="conseil-du-respect-de-l-ideal-ideologique",CEP="conseil-de-l-effort-patriotique",CP="conseil-populaire",CEPL="conseil-de-propositions-de-lois-et-propositions-politiques",AP="assemblee-partisane",CVL="conseil-de-validation-des-lois-et-propositions-politiques",CRI="concilium-des-relations-internationales",PRO="conseil-de-la-propagande-et-de-la-communication";
   NOMS_E[DGC]=NOMS_E[DGC]||"Directeur Général des Conseils";NOMS_E[DSA]=NOMS_E[DSA]||"Directrice Suprême d'Administration";
@@ -4643,6 +4654,7 @@ var VIE=(()=>{
       <h4>${esc(x.objet)}</h4><p class="vie-de">${recu?"De":"À"} : <b>${esc(recu?de:NOMS_E[x.vers]||x.vers)}</b>${(x.copies||[]).length?` · Copie : ${x.copies.map(c=>esc(NOMS_E[c]||c)).join(", ")}`:""} · ${qd(x.cree_le)}</p>
       ${xp&&xp.email?`<p class="vie-de">Répondre à : <a href="mailto:${esc(xp.email)}?subject=${encodeURIComponent("Re : "+x.objet)}"><b>${esc(xp.email)}</b></a></p>`:""}
       ${x.contenu?`<div class="vie-txt">${esc(x.contenu).replace(/\n/g,"<br>")}</div>`:""}
+      ${(x.pieces||[]).length?`<ul class="vie-pj">${x.pieces.map(p=>`<li><a class="vie-pj-a" href="#" target="_blank" rel="noopener" data-c="${esc(p.chemin)}">${esc(p.nom||"Document")}</a>${p.taille?`<small>${p.taille>=1048576?(p.taille/1048576).toFixed(1).replace(".",",")+" Mo":Math.max(1,Math.round(p.taille/1024))+" Ko"}</small>`:""}</li>`).join("")}</ul>`:""}
       <p class="vie-st"><span class="statut ${ouv?"":"fini"}">${STE[x.statut]||x.statut}</span>${rt?`<span class="vie-delai${rt[1]?" passe":""}">${rt[0]}</span>`:""}</p>
       ${x.reponse?`<div class="vie-rep"><b>Réponse${x.reponse_forme?" · "+FORME[x.reponse_forme]:""}</b>${esc(x.reponse).replace(/\n/g,"<br>")}</div>`:""}
       ${artBloc(ty.art)}<div class="vie-act">${act}</div><div class="vie-rf"></div></article>`}
@@ -4653,6 +4665,7 @@ var VIE=(()=>{
       <label class="large">Contenu<textarea name="contenu" rows="6" maxlength="60000">${esc(p.contenu||"")}</textarea></label>
       <label class="vie-forme" hidden>Forme demandée<select name="forme"><option value="">Au choix</option><option value="courrier-condense">Courrier Condensé</option><option value="discours-detaille">Discours Détaillé</option></select></label>
       <label class="vie-bandeau" hidden><input type="checkbox" name="bandeau"> Bandeau Rouge (information primordiale)</label>
+      <label class="large vie-pjf">Documents joints<input name="pieces" type="file" multiple accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.xls,.xlsx,.ods,.csv,.ppt,.pptx,.odp,.png,.jpg,.jpeg,.webp"><small>PDF, Word, tableur, présentation ou image · 50 Mo au plus par document</small></label>
       <p class="vie-info large"></p><div class="large vie-artf"></div>
       <div class="ges-actions large"><button class="btn p" type="submit">Adresser</button><button class="btn" type="button" data-a="fermer">Annuler</button></div><p class="ges-msg large"></p></form>`;
     const f=z.querySelector("form");
@@ -4663,7 +4676,11 @@ var VIE=(()=>{
     f.type.onchange=maj;f.bandeau.onchange=maj;maj();f.objet.focus();
     f.querySelector('[data-a="fermer"]').onclick=()=>z.innerHTML="";
     f.onsubmit=async ev=>{ev.preventDefault();const k=f.type.value,ty=TY[k],b=f.querySelector("button[type=submit]"),m=f.querySelector(".ges-msg");b.disabled=true;m.textContent="Envoi…";
-      try{const bd=!!(ty.bandeau&&f.bandeau.checked);const x=await PGRA.rest("/rest/v1/rpc/echange_envoie",{m:"POST",b:{p_type:k,p_de:E,p_vers:f.vers.value,p_objet:f.objet.value,p_contenu:f.contenu.value,p_forme:ty.formes&&f.forme.value?f.forme.value:null,p_bandeau:bd,p_delai_heures:ty.delai?ty.delai(bd):null,p_origine:p.origine||null,p_copies:(ty.copies||[]).filter(c=>c!==f.vers.value&&c!==E),p_donnees:{libelle:ty.t}}});
+      const F=[...((f.pieces&&f.pieces.files)||[])];if(F.some(y=>y.size>52428800)){b.disabled=false;m.textContent="Chaque document doit faire moins de 50 Mo.";return}
+      try{const P=[],lot=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+        for(const[i,y]of F.entries()){m.textContent=`Envoi des documents… (${i+1}/${F.length})`;const nm=(y.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9._-]+/g,"-").slice(-120))||"document";const ch=`${E}/echanges/${lot}/${i+1}-${nm}`;await PGRA.televerse("espaces",ch,y);P.push({chemin:ch,nom:y.name,taille:y.size,type:y.type||null})}
+        m.textContent="Envoi…";
+        const bd=!!(ty.bandeau&&f.bandeau.checked);const x=await PGRA.rest("/rest/v1/rpc/echange_envoie",{m:"POST",b:{p_pieces:P,p_type:k,p_de:E,p_vers:f.vers.value,p_objet:f.objet.value,p_contenu:f.contenu.value,p_forme:ty.formes&&f.forme.value?f.forme.value:null,p_bandeau:bd,p_delai_heures:ty.delai?ty.delai(bd):null,p_origine:p.origine||null,p_copies:(ty.copies||[]).filter(c=>c!==f.vers.value&&c!==E),p_donnees:{libelle:ty.t}}});
         EX.unshift(x);if(p.apres)await p.apres(x);await rafraichit()}catch(er){b.disabled=false;m.textContent=ERR(er)}}}
   async function rafraichit(){await charge(E,MBR);ESP.redessine()}
   async function actX(a,id,V){const x=EX.find(y=>y.id===id),card=V.querySelector(`.vie-x[data-id="${id}"]`),rf=card&&card.querySelector(".vie-rf");
@@ -4677,7 +4694,7 @@ var VIE=(()=>{
     if(a==="veto")return mini(`<label>Motif (facultatif)<textarea name="r" rows="3"></textarea></label>`,f=>repond("veto",f.r.value));
     if(a==="transmettre")return mini(`${artBloc("47")}<label>Délibération<select name="d"><option value="courrier-condense">Transmettre par Courrier Condensé</option><option value="discours-detaille">Transmettre par Discours Détaillé</option><option value="non">Ne pas transmettre</option></select></label><label>Note (facultative)<textarea name="r" rows="3"></textarea></label>`,async f=>{
       if(f.d.value==="non")return repond("non-transmise",f.r.value);
-      await PGRA.rest("/rest/v1/rpc/echange_envoie",{m:"POST",b:{p_type:"transmission",p_de:CC,p_vers:DGC,p_objet:x.objet,p_contenu:(f.r.value?f.r.value+"\n\n":"")+(x.contenu||""),p_forme:f.d.value,p_bandeau:x.bandeau_rouge,p_origine:x.id,p_donnees:{libelle:TY.transmission.t,organe:x.de}}});
+      await PGRA.rest("/rest/v1/rpc/echange_envoie",{m:"POST",b:{p_type:"transmission",p_pieces:x.pieces||[],p_de:CC,p_vers:DGC,p_objet:x.objet,p_contenu:(f.r.value?f.r.value+"\n\n":"")+(x.contenu||""),p_forme:f.d.value,p_bandeau:x.bandeau_rouge,p_origine:x.id,p_donnees:{libelle:TY.transmission.t,organe:x.de}}});
       await repond("transmise",f.r.value,f.d.value)});
     if(a==="convoquer"){ESP.montre("seances");formSeance(ESP.vue("seances"),{nature:TY[x.type].convoque,titre:x.objet,echange:x.id,fondement:x.type==="demande-uelnamonienne"?"Demande Uelnamonienne":x.type==="demande-supreme"?"Demande Suprême":null});return}}
 
