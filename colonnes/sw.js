@@ -1,0 +1,10 @@
+// Les Colonnes, hors connexion : les pages d'abord par le réseau, les pièces d'abord par la réserve.
+const V = 'colonnes-v05e9af0efb', PIECES = 'colonnes-pieces', FICHIERS = ["/colonnes/", "/colonnes/politique/", "/colonnes/presidentielle-2027/", "/colonnes/pgr/", "/colonnes/v05e9af0efb/app.js", "/colonnes/v05e9af0efb/compte.js", "/colonnes/v05e9af0efb/donnees.js", "/colonnes/v05e9af0efb/etoile.js", "/colonnes/v05e9af0efb/memoire.js", "/colonnes/v05e9af0efb/moteur.js", "/colonnes/v05e9af0efb/partage.js", "/colonnes/v05e9af0efb/pieces.js", "/colonnes/v05e9af0efb/scene.js", "/colonnes/v05e9af0efb/style.css", "/colonnes/v05e9af0efb/temple.js", "/colonnes/polices/archivo-narrow-latin-600-normal.woff2", "/colonnes/polices/fraunces-latin-400-italic.woff2", "/colonnes/polices/fraunces-latin-400-normal.woff2", "/colonnes/polices/fraunces-latin-600-normal.woff2"];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('colonnes-') && k !== V && k !== PIECES).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith('/colonnes/')) return;
+  if (e.request.mode === 'navigate') { e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(V).then(x => x.put(u.pathname, c)); } return r; }).catch(() => caches.match(u.pathname).then(r => r || caches.match('/colonnes/politique/')))); return; }
+  const stable = /\/(pieces|polices|tex|icones|temple|v[0-9a-f]{10})\//.test(u.pathname); if (!stable) return;
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(x => { if (x.ok) { const c = x.clone(); caches.open(/\/v[0-9a-f]{10}\//.test(u.pathname) ? V : PIECES).then(k => k.put(e.request, c)); } return x; })));
+});

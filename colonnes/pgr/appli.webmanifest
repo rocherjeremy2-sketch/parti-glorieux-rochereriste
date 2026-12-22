@@ -1,0 +1,37 @@
+{
+ "id": "/colonnes/pgr/",
+ "name": "Colonnes au PGR",
+ "short_name": "Au PGR",
+ "description": "Élevez votre colonne et comparez-la, pierre par pierre, à celle du Parti Glorieux Rocherériste. Le même calcul pour tous.",
+ "lang": "fr",
+ "start_url": "/colonnes/pgr/",
+ "scope": "/colonnes/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0a0f2c",
+ "theme_color": "#0a0f2c",
+ "icons": [
+  {
+   "src": "/colonnes/icones/pgr-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/colonnes/icones/pgr-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/colonnes/icones/pgr-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "categories": [
+  "politics",
+  "education"
+ ]
+}
